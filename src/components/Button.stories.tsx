@@ -9,7 +9,15 @@ const meta = preview.meta({
   title: 'Componentes/Button',
   component: Button,
   tags: ['autodocs'],
-  parameters: { layout: 'centered' },
+  parameters: {
+    layout: 'centered',
+    docs: {
+      description: {
+        component:
+          'Botón con las esquinas totalmente redondeadas (forma de píldora) en todos sus estilos y tamaños.',
+      },
+    },
+  },
   argTypes: {
     icon: { options: Object.keys(icons), mapping: icons, control: 'select' },
   },
@@ -24,6 +32,18 @@ export const Ghost = meta.story({ args: { variant: 'ghost' } })
 
 export const Danger = meta.story({
   args: { variant: 'danger', icon: IconTrash, children: 'Borrar' },
+})
+
+export const TodasLasVariantes = meta.story({
+  name: 'Todas las variantes',
+  render: (args) => (
+    <div className="flex flex-wrap items-center gap-3">
+      <Button {...args} variant="primary">Primary</Button>
+      <Button {...args} variant="secondary">Secondary</Button>
+      <Button {...args} variant="ghost">Ghost</Button>
+      <Button {...args} variant="danger" icon={IconTrash}>Danger</Button>
+    </div>
+  ),
 })
 
 export const Tamaños = meta.story({

@@ -61,7 +61,7 @@ export function Button({
       disabled={disabled || loading}
       aria-busy={loading || undefined}
       className={[
-        'inline-flex cursor-pointer items-center justify-center rounded-lg font-medium transition-colors',
+        'inline-flex cursor-pointer items-center justify-center rounded-full font-medium transition-colors',
         'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600',
         'disabled:cursor-not-allowed disabled:opacity-50',
         variantClasses[variant],
