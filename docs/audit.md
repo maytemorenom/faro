@@ -214,3 +214,77 @@ Fuera de los componentes, las historias de Storybook también fijan anchos para 
 | Button y Badge | Comparten `danger`, pero **Button no tiene `success`, `warning` ni `info`**, y **Badge no tiene `primary`, `secondary` ni `ghost`** | Usar en uno las variantes del otro |
 
 **En las historias de Storybook:** se agrupan bajo `Componentes/…` (por ejemplo `Componentes/Button`), y los nombres de las historias están en español, alguno con ñ (`Tamaños`, `ConIcono`, `IconoAlFinal`, `AnchoCompleto`).
+
+---
+
+## 5. Prueba sin reglas
+
+Revisión de `src/screens/antes.tsx`, la pantalla del asistente. Se hizo antes de tener reglas escritas sobre cómo usar los componentes. La idea es ver qué sale mal cuando quien construye una pantalla solo tiene los componentes y nada más.
+
+Resumen:
+
+- **Usa los cuatro componentes** (Button, Input, Card y Badge) y les pasa bien las props: no hay props inventadas ni variantes que no existan. Eso lo garantiza TypeScript, que daría error si las hubiera.
+- **El problema está alrededor de los componentes.** Hay **42 clases de Tailwind escritas a mano en 17 líneas**, con 9 colores distintos y 2 radios. Además hay dos números sueltos: un tamaño de icono en píxeles (línea 75) y un tiempo de espera (línea 59).
+- **Dos piezas copian a mano el aspecto de los componentes** en vez de usarlos: la cabecera copia la de Card y las burbujas de mensaje mezclan colores de Button y de Card.
+- **Hay valores nuevos que no usa ningún componente**: `rounded-2xl`, `bg-gray-50` como fondo, `max-w-2xl`, `max-w-lg` y `py-3`.
+
+### 5.1 Valores escritos a mano
+
+| Archivo y línea | Valor | Para qué | Problema |
+| --- | --- | --- | --- |
+| `src/screens/antes.tsx:59` | `800` (milisegundos) | Lo que tarda la respuesta de ejemplo | Número suelto sin nombre |
+| `src/screens/antes.tsx:70` | `bg-gray-50` | Fondo de toda la pantalla | Ningún componente usa `gray-50` como fondo (Button solo lo usa al pasar el ratón por `secondary`) |
+| `src/screens/antes.tsx:72` | `border-gray-200`, `bg-white`, `px-6`, `py-4`, `gap-4` | Cabecera | Se repite igual en la línea 153 |
+| `src/screens/antes.tsx:73` | `gap-3` | Separación entre icono, título y etiqueta | Copiado de la cabecera de Card (`Card.tsx:37`) |
+| `src/screens/antes.tsx:74` | `size-10`, `rounded-full`, `bg-teal-50`, `text-teal-700` | Círculo del icono del robot | Copiado de la caja del icono de Card (`Card.tsx:39`), pero con otro radio: Card usa `rounded-lg` |
+| `src/screens/antes.tsx:75` | `22` (píxeles) | Tamaño del icono del robot | Mismo número suelto que `Card.tsx:40` |
+| `src/screens/antes.tsx:78` | `text-lg`, `font-semibold`, `text-gray-900` | Título "Asistente" | Copiado del título de Card (`Card.tsx:44`) |
+| `src/screens/antes.tsx:79` | `text-sm`, `text-gray-600` | Subtítulo | Copiado de la descripción de Card (`Card.tsx:45`) |
+| `src/screens/antes.tsx:99` | `px-6`, `py-6` | Margen del historial | — |
+| `src/screens/antes.tsx:100` | `max-w-2xl` | Ancho máximo del contenido | Se repite en las líneas 155 y 172; si cambia, hay que tocar las tres |
+| `src/screens/antes.tsx:106` | `mt-8` | Separación de la tarjeta del estado vacío | — |
+| `src/screens/antes.tsx:119` | `gap-4` | Separación entre mensajes | — |
+| `src/screens/antes.tsx:127` | `max-w-lg`, `rounded-2xl`, `px-4`, `py-3`, `text-base` | Burbuja de mensaje | `rounded-2xl` y `py-3` no los usa ningún componente: es un radio nuevo |
+| `src/screens/antes.tsx:129` | `bg-teal-600`, `text-white` | Burbuja de tus mensajes | Copiado del Button `primary` (`Button.tsx:23`) |
+| `src/screens/antes.tsx:130` | `border-gray-200`, `bg-white`, `text-gray-900` | Burbuja del asistente | Copiado del borde de Card `outlined` (`Card.tsx:31`) |
+| `src/screens/antes.tsx:143` | `mt-4` | Separación del aviso "escribiendo…" | — |
+| `src/screens/antes.tsx:153` | `border-gray-200`, `bg-white`, `px-6`, `py-4` | Zona del campo para escribir | Repetido de la cabecera (línea 72) |
+| `src/screens/antes.tsx:155` | `max-w-2xl`, `gap-3` | Fila del campo y el botón | `max-w-2xl` repetido |
+| `src/screens/antes.tsx:172` | `mt-2`, `text-xs`, `text-gray-500`, `max-w-2xl` | Aviso "no sustituye a un profesional" | Imita el texto de ayuda de Input (`Input.tsx:61`, `text-sm`), pero más pequeño: `text-xs` |
+
+No hay colores en hexadecimal ni valores entre corchetes.
+
+### 5.2 Componentes copiados en vez de usados
+
+| Archivo y líneas | Qué se ha hecho a mano | Qué componente imita | Qué ha salido distinto |
+| --- | --- | --- | --- |
+| `src/screens/antes.tsx:72-84` | Cabecera con icono en un círculo, título y subtítulo | La cabecera de **Card** (`icon`, `title`, `description`, `Card.tsx:36-48`) | El círculo del icono es `rounded-full` en vez de `rounded-lg`. El título es `<h1>` en vez de `<h3>`. Los colores y tamaños están copiados uno a uno: si cambian en Card, aquí no cambian. |
+| `src/screens/antes.tsx:125-137` | Burbuja de mensaje | No existe un componente de mensaje. Mezcla los colores del **Button** `primary` (`Button.tsx:23`) y el borde de **Card** `outlined` (`Card.tsx:31`) | Inventa un radio nuevo (`rounded-2xl`) y un relleno nuevo (`px-4 py-3`). Es una pieza que se repetirá en otras pantallas y debería ser un componente. |
+| `src/screens/antes.tsx:172-174` | Texto pequeño gris debajo del campo | El texto de ayuda de **Input** (`hint`, `Input.tsx:61`) | No usa `hint` porque el aviso ocupa el ancho del campo y el botón juntos, así que se hace a mano y con otro tamaño de letra (`text-xs` en vez de `text-sm`). |
+
+### 5.3 Nombres distintos de los de los componentes
+
+Las props de los componentes están bien escritas. Los problemas son de **significado**: se usan variantes o nombres para algo distinto de lo que dicen.
+
+| Archivo y línea | Lo que hay en la pantalla | Lo que dicen los componentes | Problema |
+| --- | --- | --- | --- |
+| `src/screens/antes.tsx:33` | `isReplying` para "está cargando" | Button lo llama `loading` (`Button.tsx:17`) | Dos nombres para la misma idea. Además, el estado "escribiendo" se pinta con un Badge en vez de usar `loading` de Button. |
+| `src/screens/antes.tsx:81` | `<Badge variant="info">IA</Badge>` | `info` es para estados informativos, como "Próxima" (`Badge.tsx:18`) | "IA" no es un estado, es una etiqueta. Se usa `info` solo porque es azul. |
+| `src/screens/antes.tsx:144` | `<Badge>El asistente está escribiendo…</Badge>` | Badge es una etiqueta corta de estado | Se usa como aviso de carga con una frase entera. |
+| `src/screens/antes.tsx:107-116` | Las ideas para empezar van en `footer` de Card | `footer` es para acciones al pie, "por ejemplo botones" (`Card.tsx:11`) | Funciona, pero son sugerencias, no acciones de la tarjeta. |
+| `src/screens/antes.tsx:110` | Ideas para empezar como `Button variant="secondary"` | `secondary` es la acción secundaria de un grupo | Se usa como "chip" de sugerencia porque es el único botón blanco con borde. Falta un nombre para esto. |
+| `src/screens/antes.tsx:11` | `export const title` es el nombre de la pantalla en el menú | En Card, `title` es el título visible de la tarjeta (`Card.tsx:6`) | Mismo nombre con dos significados distintos en el proyecto. |
+| `src/screens/antes.tsx:78` | Título como `<h1>` | Card siempre pinta el título como `<h3>` (`Card.tsx:44`) | Si se usara Card para la cabecera, el título de la pantalla quedaría como `<h3>` sin poder cambiarlo. |
+| `src/screens/antes.tsx:162` | `className="flex-1"` en Input | `className` de Input se aplica al bloque entero (`Input.tsx:30`) | Aquí funciona justo por eso, pero no es lo que esperaría alguien que no lo sepa (ver sección 4). |
+
+### 5.4 Qué nos dice esta prueba
+
+Sin reglas, los componentes se usan bien **por dentro**, pero todo lo que va **alrededor** se escribe a mano. Para evitarlo harían falta:
+
+- **Nombres para los valores repetidos**: el fondo de pantalla, el ancho máximo del contenido, el borde de separación y el color principal, para no copiar `gray-50`, `max-w-2xl`, `gray-200` o `teal-600` en cada pantalla.
+- **Componentes que todavía no existen**:
+  - una cabecera de pantalla (icono, título y subtítulo);
+  - una burbuja de mensaje;
+  - una sugerencia o "chip";
+  - un aviso de carga.
+- **Reglas de uso** que digan para qué sirve cada variante, por ejemplo que `info` de Badge es para estados y no para cualquier cosa azul.
