@@ -1,6 +1,13 @@
 import type { ReactNode } from 'react'
 import {
+  IconAlertTriangle,
   IconCalendarEvent,
+  IconCheck,
+  IconClock,
+  IconMail,
+  IconPlus,
+  IconSearch,
+  IconTrash,
   IconChartBar,
   IconDental,
   IconEye,
@@ -9,6 +16,7 @@ import {
   IconPill,
   IconStethoscope,
 } from '@tabler/icons-react'
+import { Badge, Button, Card, Input } from './components'
 
 // Valores que Tailwind trae por defecto. No son los de Faro: los usamos como
 // referencia hasta que definamos los nuestros.
@@ -87,7 +95,127 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 function App() {
   return (
     <main className="mx-auto max-w-6xl p-8 text-gray-900">
-      <h1 className="text-4xl font-bold">Tailwind</h1>
+      <h1 className="text-4xl font-bold">Componentes</h1>
+      <p className="mt-2 text-gray-600">
+        Primeros componentes de Faro. Primer borrador: los colores y tamaños todavía son provisionales.
+      </p>
+
+      <Section title="Button">
+        <div className="space-y-4">
+          <div className="flex flex-wrap items-center gap-3">
+            <Button>Primary</Button>
+            <Button variant="secondary">Secondary</Button>
+            <Button variant="ghost">Ghost</Button>
+            <Button variant="danger" icon={IconTrash}>
+              Danger
+            </Button>
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <Button size="sm" icon={IconPlus}>
+              Pequeño
+            </Button>
+            <Button size="md" icon={IconPlus}>
+              Mediano
+            </Button>
+            <Button size="lg" icon={IconPlus}>
+              Grande
+            </Button>
+            <Button icon={IconCalendarEvent} iconPosition="end" variant="secondary">
+              Icono al final
+            </Button>
+            <Button loading>Guardando</Button>
+            <Button disabled>Desactivado</Button>
+          </div>
+        </div>
+      </Section>
+
+      <Section title="Input">
+        <div className="grid max-w-3xl gap-6 sm:grid-cols-2">
+          <Input label="Nombre" placeholder="Escribe tu nombre" />
+          <Input
+            label="Correo"
+            type="email"
+            icon={IconMail}
+            placeholder="nombre@correo.com"
+            hint="Te avisaremos de tus citas aquí."
+          />
+          <Input label="Buscar" type="search" icon={IconSearch} placeholder="Medicamento, cita…" />
+          <Input label="Dosis" defaultValue="abc" error="Escribe un número, por ejemplo 500." />
+          <Input label="Desactivado" disabled defaultValue="No se puede editar" />
+        </div>
+      </Section>
+
+      <Section title="Badge">
+        <div className="space-y-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <Badge>Neutral</Badge>
+            <Badge variant="info" icon={IconClock}>
+              Próxima
+            </Badge>
+            <Badge variant="success" icon={IconCheck}>
+              Tomada
+            </Badge>
+            <Badge variant="warning" icon={IconAlertTriangle}>
+              Pendiente
+            </Badge>
+            <Badge variant="danger">Caducada</Badge>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <Badge size="sm">Neutral</Badge>
+            <Badge size="sm" variant="info">
+              Info
+            </Badge>
+            <Badge size="sm" variant="success">
+              Success
+            </Badge>
+            <Badge size="sm" variant="warning">
+              Warning
+            </Badge>
+            <Badge size="sm" variant="danger">
+              Danger
+            </Badge>
+          </div>
+        </div>
+      </Section>
+
+      <Section title="Card">
+        <div className="grid gap-6 md:grid-cols-3">
+          <Card
+            title="Ibuprofeno 600 mg"
+            description="1 comprimido cada 8 horas"
+            icon={IconPill}
+            footer={
+              <>
+                <Button size="sm" icon={IconCheck}>
+                  Marcar como tomada
+                </Button>
+              </>
+            }
+          >
+            <Badge variant="warning" size="sm" icon={IconClock}>
+              Siguiente toma a las 16:00
+            </Badge>
+          </Card>
+          <Card
+            variant="elevated"
+            title="Revisión dental"
+            description="Martes 15 de diciembre, 10:30"
+            icon={IconDental}
+            footer={
+              <Button size="sm" variant="secondary">
+                Ver cita
+              </Button>
+            }
+          >
+            Clínica Dental Centro, consulta 2.
+          </Card>
+          <Card title="Solo con texto">
+            Una tarjeta también puede tener solo título y contenido.
+          </Card>
+        </div>
+      </Section>
+
+      <h1 className="mt-20 text-4xl font-bold">Tailwind</h1>
       <p className="mt-2 text-gray-600">
         Valores que Tailwind CSS trae por defecto. Todavía no son los de Faro.
       </p>
