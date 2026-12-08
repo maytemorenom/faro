@@ -56,23 +56,45 @@ Cada principio dice cómo se comprueba si se cumple.
 
 1. **Todo valor visual sale de un token.**
    Ni los componentes ni las pantallas usan directamente colores de la paleta de Tailwind (`teal-600`, `gray-200`…), valores entre corchetes (`w-[13px]`) ni números sueltos en píxeles, por ejemplo en el tamaño de los iconos.
-   *Cómo se comprueba:* una búsqueda en `src/components/` y `src/screens/` de nombres de la paleta de Tailwind, de corchetes y de `size={número}` no devuelve ningún resultado.
+   *Cómo se comprueba:* en `src/components/` y `src/screens/` no aparecen nombres de la paleta de Tailwind, valores entre corchetes ni `size={número}`.
 
 2. **Los nombres dicen para qué sirve algo, no cómo se ve.**
    Las variantes y los tokens se llaman por su función (`danger`, `primary`, `surface`) y nunca por su color o forma (`red`, `teal`, `rounded`). Cada variante tiene escrito para qué sirve y cuándo no usarla.
    *Cómo se comprueba:* ninguna variante ni token lleva un nombre de color en su nombre, y cada variante tiene su descripción en el código y en su página Docs de Storybook.
 
 3. **Las pantallas usan componentes, no los copian.**
-   Si una pieza aparece en más de una pantalla, o imita el aspecto de un componente que ya existe, se convierte en un componente de `src/components/` o se usa el que ya existe.
-   *Cómo se comprueba:* `src/screens/` no repite el mismo grupo de clases en dos sitios, y en la revisión de cada PR no aparecen piezas que imiten un componente existente, como la cabecera copiada de Card en `antes.tsx`.
+   Si existe un componente para algo, se usa ese componente. Si no existe, no se imita a mano: se aplica la regla de [cuando falta una pieza](#cuando-falta-una-pieza).
+   *Cómo se comprueba:* `src/screens/` no repite el mismo grupo de clases en dos sitios, y no hay piezas que imiten un componente existente, como la cabecera copiada de Card en `antes.tsx`.
 
 4. **Cada componente tiene su historia y su fila de estado.**
    Un componente no está terminado hasta que tiene un archivo `.stories.tsx` con todas sus variantes y estados, y una fila en `docs/componentes.md`.
    *Cómo se comprueba:* cada archivo de `src/components/` (salvo `index.ts` y las propias historias) tiene su `.stories.tsx` al lado, y su fila en `docs/componentes.md` con ✅ en la columna Storybook.
 
-5. **Cada componente cumple WCAG 2.2 AA y ningún texto baja de 16 px.**
-   Contraste suficiente, uso completo con teclado, foco visible y un nombre para los lectores de pantalla. Por ser una app de salud, el texto mínimo es de 16 px (`text-base`), en lugar del mínimo habitual.
-   *Cómo se comprueba:* la revisión automática de accesibilidad en Storybook no da errores en ninguna historia, y ningún componente usa `text-xs` ni `text-sm`.
+5. **Cada componente cumple WCAG 2.2 AA y ningún texto baja de 14 px.**
+   Contraste suficiente, uso completo con teclado, foco visible y un nombre para los lectores de pantalla. Por ser una app de salud, el texto mínimo es de 14 px (`text-sm`).
+   *Cómo se comprueba:* en Storybook, cada historia tiene contraste suficiente, se puede usar solo con el teclado con el foco siempre visible, y todo lo que se puede pulsar o rellenar tiene un nombre que lee el lector de pantalla. Ningún componente usa `text-xs`.
+
+### Cómo se comprueban
+
+Las comprobaciones se hacen con **revisión manual de cada PR**, siguiendo esta **lista de comprobación**. Una PR no se fusiona hasta que todas las casillas que le afectan están marcadas.
+
+- [ ] **Tokens:** no hay colores de la paleta de Tailwind, valores entre corchetes ni números sueltos en píxeles en `src/components/` ni en `src/screens/` (principio 1).
+- [ ] **Nombres:** ninguna variante ni token nuevo lleva un nombre de color o de forma, y cada variante nueva tiene escrito para qué sirve (principio 2).
+- [ ] **Sin copias:** las pantallas usan los componentes que existen y no imitan ninguno a mano (principio 3).
+- [ ] **Historia y estado:** cada componente nuevo o cambiado tiene su `.stories.tsx` con todas sus variantes y estados, y su fila en `docs/componentes.md` (principio 4).
+- [ ] **Accesibilidad:** contraste suficiente, uso con teclado, foco visible y nombre para lectores de pantalla en cada historia (principio 5).
+- [ ] **Texto mínimo:** ningún texto baja de 14 px; no aparece `text-xs` en `src/components/` (principio 5).
+- [ ] **Sin piezas improvisadas:** la PR no crea a escondidas ningún token, componente o variante que faltaba. Si hacía falta uno, se avisó antes y se decidió crearlo (ver la sección siguiente).
+
+### Cuando falta una pieza
+
+Si para construir algo hace falta una pieza que Faro todavía no tiene (un token, un componente o una variante), quien lo está construyendo, sea una persona o un agente:
+
+1. **Se para.** No construye nada: ni la pieza que falta ni el resto de la tarea.
+2. **Avisa.** Explica qué pieza falta, para qué hacía falta y, si puede, qué propondría.
+3. **Espera** a que se decida si se crea la pieza, se usa otra que ya existe o se cambia la tarea.
+
+No vale improvisar: no se escriben valores a mano, no se copia el aspecto de otro componente y no se usa una variante solo porque se parece, como pasó en la prueba sin reglas (sección 5 de la auditoría).
 
 ## Consecuencias
 
@@ -81,12 +103,13 @@ Cada principio dice cómo se comprueba si se cumple.
 - Cambiar la marca, por ejemplo el color principal, será tocar un token y no buscar líneas por todo el proyecto.
 - Quien construya una pantalla, sea una persona o un agente, tendrá reglas claras y comprobables, y se evitará lo que pasó en la prueba sin reglas.
 - La app será más fácil de leer y usar para cualquier persona.
+- Cuando falte algo, se sabrá enseguida, en lugar de descubrirlo más tarde en una auditoría.
 
 **Lo que tenemos que hacer** (trabajo pendiente que sale de esta decisión):
 
 - **Crear los tokens** de color, espaciado, radio, tipografía, tamaño de icono y sombra, y cambiar los cuatro componentes para que los usen (principios 1 y 2).
-- **Subir los textos pequeños a 16 px**. Hoy no lo cumplen las etiquetas de Badge (12 y 14 px), el título y la ayuda de Input, el Button pequeño y la descripción de Card, todos de 14 px. Puede que haya que cambiar algunos tamaños de los componentes para que sigan viéndose equilibrados (principio 5).
-- **Añadir la revisión de accesibilidad** a Storybook (principio 5).
+- **Subir el texto del Badge pequeño a 14 px.** Hoy usa `text-xs`, que son 12 px. Es el único componente que no cumple el mínimo (principio 5).
+- **Añadir la lista de comprobación a las PR**, por ejemplo como plantilla de PR en GitHub, para que aparezca sola en cada PR nueva.
 - **Escribir para qué sirve cada variante** en el código y en Storybook (principio 2).
 - **Crear los componentes que faltan**, según la auditoría: cabecera de pantalla, burbuja de mensaje, sugerencia y aviso de carga (principio 3).
 - **Unificar los tamaños** entre componentes del mismo tipo, por ejemplo que Button, Input y Badge compartan escala (sección 1 de la auditoría).
@@ -94,6 +117,7 @@ Cada principio dice cómo se comprueba si se cumple.
 **Lo que cuesta:**
 
 - Cada componente nuevo llevará algo más de trabajo, porque tendrá que tener tokens, historia, fila de estado y accesibilidad.
-- Algunos tamaños actuales cambiarán, y la app se verá algo distinta.
+- La revisión manual depende de que alguien la haga con cuidado en cada PR. Si con el tiempo se queda corta, se podrá automatizar parte de ella en otro ADR.
+- Parar cuando falta una pieza hace que algunas tareas tarden más, porque esperan a una decisión. A cambio, no se acumulan piezas improvisadas que luego hay que deshacer.
 
 **Cómo comparar:** la rama [`antes`](https://github.com/maytemorenom/faro/tree/antes) guarda el estado del design system antes de estas reglas. Sirve para comparar en los evals.
