@@ -1,0 +1,30 @@
+# AGENTS.md
+
+Manual para cualquier agente que trabaje en este repositorio. Léelo antes de cada tarea.
+
+## Qué es
+
+**Faro** es el design system de una app de salud personal. En la app, cada persona entra en su portal y ve:
+
+- sus recetas y la medicación que tiene que tomar;
+- los análisis y chequeos que se ha hecho en el año;
+- sus citas (por ejemplo, con el dentista).
+
+Además, puede grabar sus consultas y tomar notas, hablar con un agente de IA sobre cómo se siente y ponerse objetivos anuales de revisiones (vista, dientes, medicina general). Lo sigue todo en un panel de datos y métricas.
+
+Faro reúne las bases visuales (colores, tipografía, espaciados, iconos), los componentes y los patrones con los que se construye esa app. Más contexto en el [README](README.md).
+
+## Tecnología
+
+- **React con TypeScript**: todos los componentes se escriben en TypeScript (`.tsx`).
+- **Vite**: para arrancar y compilar el proyecto.
+- **Tailwind CSS**: para los estilos.
+- **Tabler Icons**: para los iconos. No uses otras librerías de iconos.
+- **Ninguna librería de componentes**: los componentes los creamos desde cero. No instales librerías como Material UI, Chakra, Ant Design, shadcn/ui, Radix u otras parecidas.
+
+## Cómo trabajamos
+
+- **En español**: el código puede usar nombres en inglés, pero las explicaciones, los mensajes de commit y las descripciones de PR van en español.
+- **Siempre en una rama con PR**: nunca subas cambios directamente a `main`. Crea una rama, haz los cambios ahí y abre una pull request.
+- **Explica los cambios sin jerga**: en la PR y en tus respuestas, cuenta qué has cambiado y por qué con palabras sencillas, para que se entienda sin saber programar.
+- **Si cambias `package.json`, actualiza `package-lock.json` en la misma PR**: ejecuta `npm install` para que los dos archivos vayan siempre a la par.
