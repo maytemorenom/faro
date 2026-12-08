@@ -28,3 +28,15 @@ Faro reúne las bases visuales (colores, tipografía, espaciados, iconos), los c
 - **Siempre en una rama con PR**: nunca subas cambios directamente a `main`. Crea una rama, haz los cambios ahí y abre una pull request.
 - **Explica los cambios sin jerga**: en la PR y en tus respuestas, cuenta qué has cambiado y por qué con palabras sencillas, para que se entienda sin saber programar.
 - **Si cambias `package.json`, actualiza `package-lock.json` en la misma PR**: ejecuta `npm install` para que los dos archivos vayan siempre a la par.
+
+## Decisiones
+
+Las decisiones del design system viven en `docs/adr/`, una por archivo (ADR = registro de decisión).
+
+- **Léelas antes de proponer cualquier cambio** que afecte al alcance de Faro o a sus principios.
+- **Nunca contradigas un ADR sin escribir antes uno nuevo** que explique qué cambia y por qué. Si una tarea choca con un ADR, para y avisa en lugar de hacerla.
+- **Cada ADR nuevo se apunta en la lista de abajo en la misma PR** en la que se crea.
+
+ADR actuales:
+
+- [ADR-001 · Alcance y principios](docs/adr/001-alcance.md): qué entra y qué no en Faro, los 5 principios, cómo se comprueban y qué hacer cuando falta una pieza.
