@@ -5,7 +5,7 @@
 
 ## Estado
 
-**Propuesto.** Pasará a **Aceptado** cuando se fusione en `main`.
+**Aceptado** el 8 de diciembre de 2026.
 
 ## Contexto
 
@@ -52,38 +52,47 @@ Al ser una app de salud, la usarán personas de cualquier edad y con cualquier c
 
 ### Principios
 
-Cada principio dice cómo se comprueba si se cumple.
+1. **Todo valor visual sale de un token de Faro.**
+   Un token es un valor con nombre definido en el tema de Faro: el bloque `@theme` de `src/index.css`. Los colores, espaciados, radios, tamaños de texto, tamaños de icono y sombras se usan siempre por el nombre de su token. No se usan colores de la paleta de Tailwind (`teal-600`, `gray-200`…), colores escritos como código (`#0F4C5C`, `rgb(…)`), valores entre corchetes (`w-[13px]`) ni números en píxeles, tampoco en el tamaño de los iconos.
 
-1. **Todo valor visual sale de un token.**
-   Ni los componentes ni las pantallas usan directamente colores de la paleta de Tailwind (`teal-600`, `gray-200`…), valores entre corchetes (`w-[13px]`) ni números sueltos en píxeles, por ejemplo en el tamaño de los iconos.
-   *Cómo se comprueba:* en `src/components/` y `src/screens/` no aparecen nombres de la paleta de Tailwind, valores entre corchetes ni `size={número}`.
+2. **Los nombres de variantes y tokens dicen para qué sirven, no cómo se ven.**
+   Ningún nombre lleva un color (`red`, `teal`, `gray`, `white`, `rojo`…) ni una palabra de aspecto (`rounded`, `pill`, `outline`, `outlined`, `filled`, `ghost`, `elevated`, `flat`, `shadow`, `light`, `dark`). Los tamaños `sm`, `md` y `lg` sí están permitidos. Cada variante tiene un comentario en el código que dice para qué sirve y cuándo no usarla, y ese texto sale en su página Docs de Storybook.
 
-2. **Los nombres dicen para qué sirve algo, no cómo se ve.**
-   Las variantes y los tokens se llaman por su función (`danger`, `primary`, `surface`) y nunca por su color o forma (`red`, `teal`, `rounded`). Cada variante tiene escrito para qué sirve y cuándo no usarla.
-   *Cómo se comprueba:* ninguna variante ni token lleva un nombre de color en su nombre, y cada variante tiene su descripción en el código y en su página Docs de Storybook.
-
-3. **Las pantallas usan componentes, no los copian.**
-   Si existe un componente para algo, se usa ese componente. Si no existe, no se imita a mano: se aplica la regla de [cuando falta una pieza](#cuando-falta-una-pieza).
-   *Cómo se comprueba:* `src/screens/` no repite el mismo grupo de clases en dos sitios, y no hay piezas que imiten un componente existente, como la cabecera copiada de Card en `antes.tsx`.
+3. **Las pantallas solo colocan; el aspecto vive en los componentes.**
+   En `src/screens/` solo se usan clases para colocar cosas: `flex`, `grid`, alineación (`items-…`, `justify-…`), `gap`, márgenes y rellenos (`m…`, `p…`), anchos y altos (`w-…`, `h-…`, `max-w-…`), `overflow`, posición (`relative`, `absolute`…) y `sr-only`. No se usan clases de color, borde, radio, sombra ni texto (`bg-…`, `text-…`, `border…`, `rounded…`, `shadow…`, `font-…`). Si una pantalla necesita cualquiera de ellas, lo que necesita es un componente; si no existe, se aplica la regla de [cuando falta una pieza](#cuando-falta-una-pieza).
 
 4. **Cada componente tiene su historia y su fila de estado.**
-   Un componente no está terminado hasta que tiene un archivo `.stories.tsx` con todas sus variantes y estados, y una fila en `docs/componentes.md`.
-   *Cómo se comprueba:* cada archivo de `src/components/` (salvo `index.ts` y las propias historias) tiene su `.stories.tsx` al lado, y su fila en `docs/componentes.md` con ✅ en la columna Storybook.
+   Cada componente de `src/components/` tiene un archivo `.stories.tsx` al lado. Cada valor de `variant` y de `size`, y cada estado (`disabled`, `loading`, `error`…), aparece en al menos una historia. El componente tiene su fila en `docs/componentes.md` con ✅ en la columna Storybook.
 
-5. **Cada componente cumple WCAG 2.2 AA y ningún texto baja de 14 px.**
-   Contraste suficiente, uso completo con teclado, foco visible y un nombre para los lectores de pantalla. Por ser una app de salud, el texto mínimo es de 14 px (`text-sm`).
-   *Cómo se comprueba:* en Storybook, cada historia tiene contraste suficiente, se puede usar solo con el teclado con el foco siempre visible, y todo lo que se puede pulsar o rellenar tiene un nombre que lee el lector de pantalla. Ningún componente usa `text-xs`.
+5. **Cada componente se puede leer y usar con teclado y lector de pantalla (WCAG 2.2 AA).**
+   Se comprueban estos cinco puntos de WCAG 2.2 AA:
+   - **Contraste:** todo texto tiene al menos **4,5:1** con su fondo, incluido el texto de ejemplo de los campos. Los bordes e iconos que señalan un control tienen al menos **3:1**. Lo desactivado no cuenta.
+   - **Teclado:** todo lo que se puede pulsar o rellenar se alcanza con la tecla Tab y se activa con Enter (y los botones, también con la barra espaciadora).
+   - **Foco visible:** al llegar con Tab, se ve un contorno alrededor del elemento.
+   - **Nombre:** todo lo que se puede pulsar o rellenar tiene un nombre que lee el lector de pantalla (su texto, un `label` o un `aria-label`). Los iconos que solo decoran llevan `aria-hidden`.
+   - **Texto mínimo de 14 px:** no se usa `text-xs` ni ningún tamaño menor que `text-sm`.
 
-### Cómo se comprueban
+### Cómo se comprueba cada principio
 
-Las comprobaciones se hacen con **revisión manual de cada PR**, siguiendo esta **lista de comprobación**. Una PR no se fusiona hasta que todas las casillas que le afectan están marcadas.
+| Principio | Revisando el código | Mirándolo en Storybook |
+| --- | --- | --- |
+| 1. Todo valor visual sale de un token | En `src/components/` y `src/screens/` no aparece ningún nombre de la paleta de Tailwind seguido de número (`teal-600`), ningún `#`, `rgb(` ni `oklch(`, ningún `[` dentro de una clase y ningún número de píxeles, como `size={18}`. Cada token que se usa está en el `@theme` de `src/index.css`. | — |
+| 2. Los nombres dicen para qué sirven | Los valores de `variant` y los nombres de los tokens no contienen ninguna palabra de la lista de colores y aspecto. Cada variante tiene su comentario con para qué sirve y cuándo no usarla. | En la página Docs del componente, cada variante muestra su descripción. |
+| 3. Las pantallas solo colocan | En `src/screens/` no aparece ninguna clase que empiece por `bg-`, `text-`, `border`, `rounded`, `shadow` o `font-`. | — |
+| 4. Historia y fila de estado | Cada componente tiene su `.stories.tsx` al lado y su fila con ✅ en `docs/componentes.md`. | En el menú de Storybook, el componente tiene una historia para cada valor de `variant` y `size` y para cada estado. |
+| 5. Se puede leer y usar | Los controles tienen `label`, texto o `aria-label`. Los iconos decorativos llevan `aria-hidden`. No aparece `text-xs`. | En cada historia: el contraste se mide con el inspector del navegador (muestra la proporción de contraste de cada texto); se recorre con Tab y se activa con Enter o la barra espaciadora, viendo siempre el contorno de foco. |
 
-- [ ] **Tokens:** no hay colores de la paleta de Tailwind, valores entre corchetes ni números sueltos en píxeles en `src/components/` ni en `src/screens/` (principio 1).
-- [ ] **Nombres:** ninguna variante ni token nuevo lleva un nombre de color o de forma, y cada variante nueva tiene escrito para qué sirve (principio 2).
-- [ ] **Sin copias:** las pantallas usan los componentes que existen y no imitan ninguno a mano (principio 3).
-- [ ] **Historia y estado:** cada componente nuevo o cambiado tiene su `.stories.tsx` con todas sus variantes y estados, y su fila en `docs/componentes.md` (principio 4).
-- [ ] **Accesibilidad:** contraste suficiente, uso con teclado, foco visible y nombre para lectores de pantalla en cada historia (principio 5).
-- [ ] **Texto mínimo:** ningún texto baja de 14 px; no aparece `text-xs` en `src/components/` (principio 5).
+### Lista de comprobación de cada PR
+
+Las comprobaciones se hacen con **revisión manual de cada PR**, siguiendo esta lista. Una PR no se fusiona hasta que todas las casillas que le afectan están marcadas.
+
+- [ ] **Tokens:** ningún color de la paleta de Tailwind, color en código, valor entre corchetes ni número en píxeles en `src/components/` ni en `src/screens/` (principio 1).
+- [ ] **Nombres:** ninguna variante ni token nuevo lleva un color o una palabra de aspecto, y cada variante nueva tiene su comentario con para qué sirve y cuándo no usarla (principio 2).
+- [ ] **Pantallas:** en `src/screens/` no hay clases de color, borde, radio, sombra ni texto (principio 3).
+- [ ] **Historias:** cada valor de `variant` y `size` y cada estado tiene una historia, y el componente tiene su fila en `docs/componentes.md` (principio 4).
+- [ ] **Contraste:** 4,5:1 en textos y 3:1 en bordes e iconos de controles, medido en Storybook (principio 5).
+- [ ] **Teclado y foco:** todo se alcanza con Tab, se activa con Enter o la barra espaciadora y el foco se ve (principio 5).
+- [ ] **Nombres para lector de pantalla y texto mínimo:** todos los controles tienen nombre, los iconos decorativos llevan `aria-hidden` y no hay `text-xs` (principio 5).
 - [ ] **Sin piezas improvisadas:** la PR no crea a escondidas ningún token, componente o variante que faltaba. Si hacía falta uno, se avisó antes y se decidió crearlo (ver la sección siguiente).
 
 ### Cuando falta una pieza
@@ -107,10 +116,15 @@ No vale improvisar: no se escriben valores a mano, no se copia el aspecto de otr
 
 **Lo que tenemos que hacer** (trabajo pendiente que sale de esta decisión):
 
-- **Crear los tokens** de color, espaciado, radio, tipografía, tamaño de icono y sombra, y cambiar los cuatro componentes para que los usen (principios 1 y 2).
+- **Crear los tokens** de color, espaciado, radio, tipografía, tamaño de icono y sombra en el `@theme` de `src/index.css`, y cambiar los cuatro componentes para que los usen (principios 1 y 2).
+- **Cambiar los nombres de variantes que describen su aspecto:** `outlined` y `elevated` en Card, y `ghost` en Button (principio 2).
+- **Corregir tres contrastes que no llegan al mínimo** (principio 5). Medidos con los colores actuales:
+  - texto blanco sobre `teal-600` en el Button `primary`: **3,67:1**, y debe llegar a 4,5:1;
+  - texto de ejemplo `gray-400` del Input: **2,60:1**, y debe llegar a 4,5:1;
+  - borde `gray-300` del Input: **1,47:1**, y debe llegar a 3:1.
 - **Subir el texto del Badge pequeño a 14 px.** Hoy usa `text-xs`, que son 12 px. Es el único componente que no cumple el mínimo (principio 5).
 - **Añadir la lista de comprobación a las PR**, por ejemplo como plantilla de PR en GitHub, para que aparezca sola en cada PR nueva.
-- **Escribir para qué sirve cada variante** en el código y en Storybook (principio 2).
+- **Escribir para qué sirve cada variante y cuándo no usarla** en el código, para que salga en Storybook (principio 2).
 - **Crear los componentes que faltan**, según la auditoría: cabecera de pantalla, burbuja de mensaje, sugerencia y aviso de carga (principio 3).
 - **Unificar los tamaños** entre componentes del mismo tipo, por ejemplo que Button, Input y Badge compartan escala (sección 1 de la auditoría).
 
@@ -120,4 +134,4 @@ No vale improvisar: no se escriben valores a mano, no se copia el aspecto de otr
 - La revisión manual depende de que alguien la haga con cuidado en cada PR. Si con el tiempo se queda corta, se podrá automatizar parte de ella en otro ADR.
 - Parar cuando falta una pieza hace que algunas tareas tarden más, porque esperan a una decisión. A cambio, no se acumulan piezas improvisadas que luego hay que deshacer.
 
-**Cómo comparar:** la rama [`antes`](https://github.com/maytemorenom/faro/tree/antes) guarda el estado del design system antes de estas reglas. Sirve para comparar en los evals.
+**Cómo comparar:** la rama [`antes`](https://github.com/maytemorenom/faro/tree/antes) guarda el estado del design system antes de estas reglas. Sirve para comparar en los evals. Por eso `src/screens/antes.tsx`, la prueba sin reglas, no cumple los principios 1 y 3 a propósito, y se deja como está.
