@@ -3,6 +3,7 @@
 // su primitivo y pintan el resultado.
 import type { CSSProperties, ReactNode } from 'react'
 import { IconHeartbeat } from '@tabler/icons-react'
+import { describe } from '../../scripts/token-classes.mjs'
 
 type Json = { [key: string]: unknown }
 type ColorValue = { colorSpace: 'oklch' | 'srgb'; components: number[]; alpha?: number; hex: string }
@@ -75,11 +76,27 @@ const code: CSSProperties = { fontFamily: 'ui-monospace, Menlo, monospace', font
 const muted: CSSProperties = { ...ui, fontSize: 12, color: '#4b5563' }
 const grid: CSSProperties = { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 16 }
 
+/** Las clases de Tailwind de un token, con las mismas reglas que scripts/build-tokens.mjs. */
+const classesOf = (level: 'semantic' | 'component', name: string) => describe([level, ...name.split('.')])?.classes ?? []
+
+function TailwindClass({ classes }: { classes: string[] }) {
+  return (
+    <div style={{ ...code, fontSize: 11, color: '#00786f' }}>
+      {classes.map((c) => (
+        <span key={c} style={{ background: '#effefb', borderRadius: 4, padding: '0 4px', marginRight: 4 }}>
+          .{c}
+        </span>
+      ))}
+    </div>
+  )
+}
+
 function Name({ name, alias }: { name: string; alias?: string }) {
   return (
     <div>
       <div style={{ ...code, fontWeight: 600 }}>{name}</div>
       {alias && <div style={{ ...muted, ...code, fontSize: 11 }}>→ {short(alias)}</div>}
+      <TailwindClass classes={classesOf('semantic', name)} />
     </div>
   )
 }
@@ -243,6 +260,7 @@ export function Typography({ tokens }: Props) {
                 Tu revisión de la vista es el 15 de enero
               </div>
               <div style={{ ...code, fontWeight: 600, marginTop: 8 }}>typography.{name}</div>
+              <TailwindClass classes={classesOf('semantic', `typography.${name}.font-size`)} />
               <div style={{ ...muted, ...code, fontSize: 11 }}>
                 font-size → {short(s['font-size'].$value as string)} ({px(size)}) · line-height →{' '}
                 {short(s['line-height'].$value as string)} ({px(lineHeight)}) · font-weight →{' '}
@@ -447,6 +465,7 @@ export function ComponentTokens({ tokens, component }: Props & { component: stri
             <th style={{ padding: '6px 8px' }}>Valor</th>
             <th style={{ padding: '6px 8px' }}>Token de componente</th>
             <th style={{ padding: '6px 8px' }}>→ Semántico</th>
+            <th style={{ padding: '6px 8px' }}>Clase de Tailwind</th>
             <th style={{ padding: '6px 8px' }}>Para qué sirve</th>
           </tr>
         </thead>
@@ -458,6 +477,9 @@ export function ComponentTokens({ tokens, component }: Props & { component: stri
               </td>
               <td style={{ ...code, padding: '6px 8px', fontWeight: 600 }}>{name}</td>
               <td style={{ ...code, padding: '6px 8px', color: '#4b5563' }}>{short2(token.$value as string)}</td>
+              <td style={{ padding: '6px 8px' }}>
+                <TailwindClass classes={classesOf('component', name)} />
+              </td>
               <td style={{ ...muted, padding: '6px 8px' }}>{token.$description}</td>
             </tr>
           ))}

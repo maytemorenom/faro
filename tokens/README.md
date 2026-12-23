@@ -253,7 +253,8 @@ Un alias es un `$value` que apunta a otro token en lugar de llevar un valor. Se 
    - si es primitivo, un valor de verdad;
    - si es semántico o de componente, un alias `{ruta.del.token}` al nivel de abajo.
 6. **Escribe su `$description`.**
-7. **Revisa la lista de comprobación de la PR** del [ADR-001](../docs/adr/001-alcance.md#lista-de-comprobación-de-cada-pr).
+7. **Ejecuta `npm run tokens`** para generar `src/styles/tokens.css`, `src/styles/theme.css` y `docs/tokens.md`. El script avisa si algo no cumple las reglas. Con `npm run tokens -- --check` solo comprueba que los archivos están al día, sin escribirlos.
+8. **Revisa la lista de comprobación de la PR** del [ADR-001](../docs/adr/001-alcance.md#lista-de-comprobación-de-cada-pr).
 
 ---
 
@@ -261,4 +262,4 @@ Un alias es un `$value` que apunta a otro token en lugar de llevar un valor. Se 
 
 - **Primitivos:** creados en `tokens.json`. Tienen `$description` en cada grupo, pero **todavía no en cada token**. Se añadirá cuando se vuelva a tocar el archivo.
 - **Semánticos:** creados en `tokens.json`, todos con `$description` y todos alias a primitivos. Se ven en Storybook, en **Fundamentos/Semánticos**.
-- **De componente:** creados en `tokens.json` para Button, Input, Card y Badge, todos con `$description` y todos alias a semánticos. Se ven en Storybook, al final de **Fundamentos/Semánticos**. Los componentes todavía no los usan.
+- **De componente:** creados en `tokens.json` para Button, Input, Card y Badge, todos con `$description` y todos alias a semánticos. Se ven en Storybook, al final de **Fundamentos/Semánticos**. Los cuatro componentes ya los usan, con sus clases de Tailwind (ver [`docs/tokens.md`](../docs/tokens.md)).

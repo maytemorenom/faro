@@ -19,21 +19,48 @@ export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   fullWidth?: boolean
 }
 
+// Cada variante usa solo los tokens de componente del Button (tokens/tokens.json → button).
 const variantClasses: Record<ButtonVariant, string> = {
-  primary: 'bg-teal-600 text-white hover:bg-teal-700 active:bg-teal-800',
-  secondary:
-    'border border-gray-300 bg-white text-gray-900 hover:bg-gray-50 active:bg-gray-100',
-  ghost: 'bg-transparent text-teal-700 hover:bg-teal-50 active:bg-teal-100',
-  danger: 'bg-red-600 text-white hover:bg-red-700 active:bg-red-800',
+  primary: [
+    'bg-button-background-primary text-button-text-primary',
+    'enabled:hover:bg-button-background-primary-hover enabled:active:bg-button-background-primary-pressed',
+    'disabled:bg-button-background-primary-disabled disabled:text-button-text-primary-disabled',
+  ].join(' '),
+  secondary: [
+    'border-width-button border-button-border-secondary bg-button-background-secondary text-button-text-secondary',
+    'enabled:hover:bg-button-background-secondary-hover enabled:active:bg-button-background-secondary-pressed',
+    'disabled:border-button-border-secondary-disabled disabled:bg-button-background-secondary-disabled disabled:text-button-text-secondary-disabled',
+  ].join(' '),
+  ghost: [
+    'text-button-text-ghost',
+    'enabled:hover:bg-button-background-ghost-hover enabled:active:bg-button-background-ghost-pressed',
+    'disabled:text-button-text-ghost-disabled',
+  ].join(' '),
+  danger: [
+    'bg-button-background-danger text-button-text-danger',
+    'enabled:hover:bg-button-background-danger-hover enabled:active:bg-button-background-danger-pressed',
+    'disabled:bg-button-background-danger-disabled disabled:text-button-text-danger-disabled',
+  ].join(' '),
+}
+
+const iconColorClasses: Record<ButtonVariant, string> = {
+  primary: 'text-button-icon-primary group-disabled:text-button-icon-primary-disabled',
+  secondary: 'text-button-icon-secondary group-disabled:text-button-icon-secondary-disabled',
+  ghost: 'text-button-icon-ghost group-disabled:text-button-icon-ghost-disabled',
+  danger: 'text-button-icon-danger group-disabled:text-button-icon-danger-disabled',
 }
 
 const sizeClasses: Record<ButtonSize, string> = {
-  sm: 'h-8 gap-1.5 px-3 text-sm',
-  md: 'h-10 gap-2 px-4 text-base',
-  lg: 'h-12 gap-2 px-6 text-lg',
+  sm: 'h-button-height-sm gap-button-gap-sm px-button-padding-x-sm text-button-sm',
+  md: 'h-button-height-md gap-button-gap-md px-button-padding-x-md text-button-md',
+  lg: 'h-button-height-lg gap-button-gap-lg px-button-padding-x-lg text-button-lg',
 }
 
-const iconSizes: Record<ButtonSize, number> = { sm: 16, md: 18, lg: 20 }
+const iconSizeClasses: Record<ButtonSize, string> = {
+  sm: 'size-button-icon-sm',
+  md: 'size-button-icon-md',
+  lg: 'size-button-icon-lg',
+}
 
 export function Button({
   variant = 'primary',
@@ -48,11 +75,11 @@ export function Button({
   children,
   ...rest
 }: ButtonProps) {
-  const iconSize = iconSizes[size]
+  const iconClasses = `shrink-0 ${iconSizeClasses[size]} ${iconColorClasses[variant]}`
   const iconElement = loading ? (
-    <IconLoader2 size={iconSize} className="animate-spin" aria-hidden="true" />
+    <IconLoader2 className={`animate-spin ${iconClasses}`} aria-hidden="true" />
   ) : Icon ? (
-    <Icon size={iconSize} aria-hidden="true" />
+    <Icon className={iconClasses} aria-hidden="true" />
   ) : null
 
   return (
@@ -61,9 +88,9 @@ export function Button({
       disabled={disabled || loading}
       aria-busy={loading || undefined}
       className={[
-        'inline-flex cursor-pointer items-center justify-center rounded-full font-medium transition-colors',
-        'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600',
-        'disabled:cursor-not-allowed disabled:opacity-50',
+        'group inline-flex cursor-pointer items-center justify-center rounded-button-radius transition-colors',
+        'focus-visible:outline-solid focus-visible:outline-width-button-focus focus-visible:outline-offset-button-focus focus-visible:outline-button-border-focus',
+        'disabled:cursor-not-allowed',
         variantClasses[variant],
         sizeClasses[size],
         fullWidth ? 'w-full' : '',

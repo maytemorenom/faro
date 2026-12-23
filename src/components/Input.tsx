@@ -27,16 +27,15 @@ export function Input({
   const message = error ?? hint
 
   return (
-    <div className={`flex flex-col gap-1.5 ${className}`}>
-      <label htmlFor={inputId} className="text-sm font-medium text-gray-900">
+    <div className={`flex flex-col gap-input-gap ${className}`}>
+      <label htmlFor={inputId} className="text-input-label text-input-label-text-neutral">
         {label}
       </label>
       <div className="relative">
         {Icon && (
           <Icon
-            size={18}
             aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-gray-500"
+            className="pointer-events-none absolute top-1/2 left-input-icon-start size-input-icon -translate-y-1/2 text-input-icon-neutral"
           />
         )}
         <input
@@ -44,13 +43,14 @@ export function Input({
           aria-invalid={error ? true : undefined}
           aria-describedby={message ? messageId : undefined}
           className={[
-            'h-10 w-full rounded-lg border bg-white px-3 text-base text-gray-900 placeholder:text-gray-400',
-            'focus:outline-2 focus:outline-offset-0',
-            'disabled:cursor-not-allowed disabled:bg-gray-100 disabled:text-gray-500',
+            'h-input-height w-full rounded-input-radius border-width-input bg-input-background-neutral px-input-padding-x',
+            'text-input text-input-text-neutral placeholder:text-input-placeholder-text-neutral',
+            'focus:outline-solid focus:outline-width-input-focus focus:outline-offset-input-focus',
+            'disabled:cursor-not-allowed disabled:bg-input-background-neutral-disabled disabled:text-input-text-neutral-disabled',
             error
-              ? 'border-red-500 focus:outline-red-500'
-              : 'border-gray-300 focus:outline-teal-600',
-            Icon ? 'pl-10' : '',
+              ? 'border-input-border-error focus:outline-input-border-error-focus'
+              : 'border-input-border-neutral focus:outline-input-border-focus',
+            Icon ? 'ps-input-padding-start-icon' : '',
           ].join(' ')}
           {...rest}
         />
@@ -58,9 +58,17 @@ export function Input({
       {message && (
         <p
           id={messageId}
-          className={`flex items-center gap-1 text-sm ${error ? 'text-red-600' : 'text-gray-500'}`}
+          className={[
+            'flex items-center gap-input-message-gap',
+            error ? 'text-input-message text-input-message-text-error' : 'text-input-hint text-input-hint-text-neutral',
+          ].join(' ')}
         >
-          {error && <IconAlertCircle size={16} aria-hidden="true" />}
+          {error && (
+            <IconAlertCircle
+              aria-hidden="true"
+              className="size-input-message-icon shrink-0 text-input-message-icon-error"
+            />
+          )}
           {message}
         </p>
       )}
