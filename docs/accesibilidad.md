@@ -27,6 +27,7 @@ Faro es una app de salud. La usarán personas de cualquier edad, con poca vista,
 - [ ] Cada icono, borde de campo y anillo de foco tiene al menos 3:1 con lo que tiene al lado.
 - [ ] Ningún texto mide menos de 14 px.
 - [ ] Los colores salen de tokens que ya tienen el contraste comprobado en **Fundamentos/Semánticos**.
+- [ ] `npm run contrast` no da ninguna pareja que no pase ni ningún fondo sin grupo. El informe está en [`docs/contraste.md`](contraste.md), y las reglas, en [`tokens/contrast-pairs.json`](../tokens/contrast-pairs.json).
 
 ---
 

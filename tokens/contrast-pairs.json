@@ -1,0 +1,84 @@
+{
+  "$description": "Reglas de contraste de Faro, por grupos y no pareja a pareja. npm run contrast genera todas las parejas a partir de estas reglas, calcula su contraste y lo guarda en docs/contraste.md. Un token de texto, icono o borde nuevo entra solo en su regla por su nombre; un fondo nuevo solo hay que añadirlo a su grupo. Los nombres son tokens semánticos de color, sin el nivel (semantic).",
+  "groups": {
+    "light": {
+      "$description": "Fondos claros: llevan encima texto e iconos normales (los que no terminan en inverted).",
+      "tokens": [
+        "color.background.neutral",
+        "color.background.neutral.subtle",
+        "color.background.neutral.hover",
+        "color.background.neutral.pressed",
+        "color.background.brand.subtle",
+        "color.background.brand.subtle.pressed",
+        "color.background.info.subtle",
+        "color.background.success.subtle",
+        "color.background.warning.subtle",
+        "color.background.error.subtle"
+      ]
+    },
+    "strong": {
+      "$description": "Fondos fuertes: llevan encima texto e iconos inverted.",
+      "tokens": [
+        "color.background.brand",
+        "color.background.brand.hover",
+        "color.background.brand.pressed",
+        "color.background.info",
+        "color.background.success",
+        "color.background.warning",
+        "color.background.error",
+        "color.background.error.hover",
+        "color.background.error.pressed",
+        "color.background.neutral.inverted"
+      ]
+    }
+  },
+  "ignored": {
+    "$description": "Fondos que no van en ningún grupo a propósito, con el motivo. Cualquier otro fondo sin grupo sale como aviso en docs/contraste.md.",
+    "tokens": {
+      "color.background.neutral.strong": "No lleva texto encima: es para rellenos, como una barra de progreso vacía.",
+      "color.background.neutral.disabled": "Es el fondo de lo desactivado, que no tiene que cumplir el contraste (ADR-001)."
+    }
+  },
+  "rules": [
+    {
+      "id": "texto-normal",
+      "$description": "Todo texto que no termina en inverted, sobre los fondos claros.",
+      "foreground": { "match": "color.text.**", "exclude": ["color.text.**.inverted", "color.text.**.disabled"] },
+      "background": "light",
+      "kind": "text",
+      "min": 4.5
+    },
+    {
+      "id": "texto-inverted",
+      "$description": "Todo texto que termina en inverted, sobre los fondos fuertes.",
+      "foreground": { "match": "color.text.**.inverted" },
+      "background": "strong",
+      "kind": "text",
+      "min": 4.5
+    },
+    {
+      "id": "bordes",
+      "$description": "Los bordes que señalan un control o el foco, sobre los fondos claros. color.border.neutral es decorativo (separa zonas) y no cuenta.",
+      "foreground": { "match": "color.border.**", "exclude": ["color.border.neutral"] },
+      "background": "light",
+      "kind": "ui",
+      "min": 3
+    },
+    {
+      "id": "iconos-normales",
+      "$description": "Todo icono que no termina en inverted, sobre los fondos claros.",
+      "foreground": { "match": "color.icon.**", "exclude": ["color.icon.**.inverted", "color.icon.**.disabled"] },
+      "background": "light",
+      "kind": "ui",
+      "min": 3
+    },
+    {
+      "id": "iconos-inverted",
+      "$description": "Todo icono que termina en inverted, sobre los fondos fuertes.",
+      "foreground": { "match": "color.icon.**.inverted" },
+      "background": "strong",
+      "kind": "ui",
+      "min": 3
+    }
+  ]
+}

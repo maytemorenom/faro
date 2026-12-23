@@ -255,7 +255,8 @@ Un alias es un `$value` que apunta a otro token en lugar de llevar un valor. Se 
    - si es semántico o de componente, un alias `{ruta.del.token}` al nivel de abajo.
 6. **Escribe su `$description`.**
 7. **Ejecuta `npm run tokens`** para generar `src/styles/tokens.css`, `src/styles/theme.css` y `docs/tokens.md`. El script avisa si algo no cumple las reglas. Con `npm run tokens -- --check` solo comprueba que los archivos están al día, sin escribirlos.
-8. **Revisa la lista de comprobación de la PR** del [ADR-001](../docs/adr/001-alcance.md#lista-de-comprobación-de-cada-pr).
+8. **Si es un color semántico, ejecuta `npm run contrast`.** Un texto, icono o borde nuevo entra solo en su regla por su nombre. Un fondo nuevo hay que añadirlo a su grupo de [`contrast-pairs.json`](contrast-pairs.json): `light` si lleva texto normal o `strong` si lleva texto `inverted`. El informe sale en [`docs/contraste.md`](../docs/contraste.md).
+9. **Revisa la lista de comprobación de la PR** del [ADR-001](../docs/adr/001-alcance.md#lista-de-comprobación-de-cada-pr).
 
 ---
 
