@@ -77,7 +77,11 @@ export function ColorScales({ group }: { group: Record<string, Group<ColorValue>
           <h4 style={{ ...code, fontSize: 14, margin: '0 0 4px' }}>color.{name}</h4>
           <Description>{scale.$description}</Description>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(11, minmax(0, 1fr))', gap: 6 }}>
-            {entries(scale).map(([step, token]) => (
+            {('$value' in scale
+              ? // Un color suelto, sin escala, como color.white
+                [['—', scale as unknown as { $value: ColorValue }] as const]
+              : entries(scale)
+            ).map(([step, token]) => (
               <div key={step}>
                 <div
                   style={{

@@ -41,10 +41,10 @@ Faro es una app de salud. La usarán personas de cualquier edad, con poca vista,
   - **Esc** cierra lo que se ha abierto encima, como una ventana o un menú.
 - **En un orden lógico:** Tab recorre la pantalla en el mismo orden en que se lee, de arriba abajo y de izquierda a derecha.
 - **Con el foco visible:** el elemento al que se ha llegado con Tab lleva un **anillo doble**:
-  - uno **de color**, pegado al elemento;
-  - otro **blanco por fuera**.
+  - uno **de color**, separado del elemento por un hueco de 2px;
+  - otro **blanco por fuera**, que también rellena ese hueco.
 
-  Así el anillo pasa **3:1 sobre cualquier fondo**. Sobre un fondo claro destaca el de color (5,1:1 sobre el gris 50). Sobre un fondo oscuro o de color destaca el blanco: sobre el Button primary, el anillo de color solo daría 1:1, pero el blanco da 5,4:1.
+  Así el anillo pasa **3:1 sobre cualquier fondo**. El hueco hace falta para que el anillo de color no se confunda con un botón del mismo color. Sobre un fondo claro destaca el de color (5,1:1 sobre el gris 50). Sobre un fondo oscuro o de color destaca el blanco: sobre el Button primary, el anillo de color solo daría 1:1, pero el blanco da 5,4:1.
 
 **✅ Correcto:** el Button es un `<button>` de verdad, así que se alcanza con Tab y se activa con Enter o Espacio. Al llegar con Tab aparece el anillo doble. Si una ventana se abre encima, Esc la cierra y el foco vuelve al botón que la abrió.
 
@@ -133,7 +133,7 @@ El nombre sale, por este orden de preferencia, de:
 
 ## Cómo está Faro hoy
 
-- **Anillo de foco doble:** pendiente. Button e Input tienen un solo contorno de color, que no llega a 3:1 sobre el fondo del Button primary ni del danger. Faltan los tokens del anillo blanco (en los primitivos no hay blanco puro) y cambiar los componentes ([ADR-005](adr/005-reglas-de-accesibilidad.md)).
+- **Anillo de foco doble:** Button e Input ya lo tienen. Usan el contorno de color `color.border.focus` y el anillo blanco `focus-ring.halo`. En Storybook, **Fundamentos/Semánticos → Anillo de foco** lo enseña sobre varios fondos con su contraste.
 - Lo demás se revisa en cada PR con estas checklists.
 
 ---

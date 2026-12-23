@@ -488,3 +488,52 @@ export function ComponentTokens({ tokens, component }: Props & { component: stri
     </Wrap>
   )
 }
+
+/** Enseña el anillo de foco doble sobre fondos distintos: el contorno de color y el anillo blanco. */
+export function FocusRings({ tokens }: Props) {
+  const halo = (semantic(tokens)['focus-ring'] as Json & { halo: Token }).halo
+  const parts = halo.$value as ShadowValue
+  const d = (alias: string) => cssDimension(follow(tokens, alias).$value as DimensionValue)
+  const shadow = `${d(parts.offsetX)} ${d(parts.offsetY)} ${d(parts.blur)} ${d(parts.spread)} ${cssColor(follow(tokens, parts.color).$value as ColorValue)}`
+  const ring = semanticColor(tokens, 'border.focus')
+  const width = follow(tokens, (semantic(tokens)['border-width'] as Json & { focus: Token }).focus.$value as string).$value as DimensionValue
+  const offset = follow(tokens, (semantic(tokens)['outline-offset'] as Json & { sm: Token }).sm.$value as string).$value as DimensionValue
+  const backgrounds = ['background.neutral', 'background.brand', 'background.error', 'background.neutral.inverted']
+  return (
+    <Wrap>
+      <div style={grid}>
+        {backgrounds.map((bg) => {
+          const color = semanticColor(tokens, bg)
+          return (
+            <div key={bg}>
+              <div style={{ background: cssColor(color), borderRadius: 8, padding: 24, border: '1px solid rgb(0 0 0 / 0.1)', marginBottom: 6 }}>
+                <div
+                  style={{
+                    height: 40,
+                    borderRadius: 9999,
+                    background: cssColor(color),
+                    border: '1px solid rgb(255 255 255 / 0.4)',
+                    outline: `${cssDimension(width)} solid ${cssColor(ring)}`,
+                    outlineOffset: cssDimension(offset),
+                    boxShadow: shadow,
+                  }}
+                />
+              </div>
+              <div style={{ ...muted, ...code, fontSize: 11 }}>
+                sobre color.{bg} · color {contrast(ring, color).toFixed(2)}:1 · blanco{' '}
+                {contrast({ colorSpace: 'oklch', components: [1, 0, 0], hex: '#ffffff' }, color).toFixed(2)}:1
+              </div>
+            </div>
+          )
+        })}
+      </div>
+      <div style={{ marginTop: 16 }}>
+        <Name name="focus-ring.halo" />
+        <div style={{ ...muted, ...code, fontSize: 11, lineHeight: 1.5 }}>
+          spread → {short(parts.spread)} ({px(follow(tokens, parts.spread).$value as DimensionValue)}) · color → {short(parts.color)} · blur → {short(parts.blur)}
+        </div>
+        <Description>{halo.$description}</Description>
+      </div>
+    </Wrap>
+  )
+}

@@ -79,7 +79,7 @@ Los tokens **semánticos** de color siguen esta fórmula:
 
 ### Los primitivos y los de componente
 
-- **Primitivos de color:** `color.[escala].[paso]`, por ejemplo `color.gray.500` o `color.brand.700`. Se nombran por cómo son (ADR-002).
+- **Primitivos de color:** `color.[escala].[paso]`, por ejemplo `color.gray.500` o `color.brand.700`. Se nombran por cómo son (ADR-002). Un color suelto, sin escala, va sin paso: `color.white`.
 - **De componente:** `[componente].` delante de la fórmula, y en `role` va la **variante** del componente. Por ejemplo, `button.color.background.primary.hover` es el fondo del Button `primary` con el ratón encima. Más detalles en [Cómo se nombran los tokens de componente](#cómo-se-nombran-los-tokens-de-componente).
 
 ### Los demás tokens semánticos
@@ -92,6 +92,7 @@ Los tokens **semánticos** de color siguen esta fórmula:
 | `radius` | Por tallas: `none`, `sm`, `md`, `lg`, `xl`, `full` | `radius.lg` |
 | `border-width` | Por uso: `default`, `strong`, `focus` | `border-width.focus` |
 | `outline-offset` | Separación del contorno de foco, por tallas: `none`, `sm` | `outline-offset.sm` |
+| `focus-ring` | El anillo blanco del foco doble (ADR-005): `halo` | `focus-ring.halo` |
 | `elevation` | Por tallas: `sm`, `md`, `lg` | `elevation.md` |
 
 - **`line-height` es siempre un alias** a la escala `primitive.line-height`, nunca una proporción como `1.5`.

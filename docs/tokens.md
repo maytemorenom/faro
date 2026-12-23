@@ -144,6 +144,12 @@ Todos los tokens tienen además su variable CSS en `src/styles/tokens.css`.
 | `outline-offset.none` | `outline-offset-none` | `--semantic-outline-offset-none` |
 | `outline-offset.sm` | `outline-offset-sm` | `--semantic-outline-offset-sm` |
 
+## Semánticos · Anillo de foco
+
+| Token | Clase de Tailwind | Variable CSS |
+| --- | --- | --- |
+| `focus-ring.halo` | `shadow-focus-ring-halo` | `--semantic-focus-ring-halo` |
+
 ## Semánticos · Elevación
 
 | Token | Clase de Tailwind | Variable CSS |
@@ -208,6 +214,7 @@ Todos los tokens tienen además su variable CSS en `src/styles/tokens.css`.
 | `button.border-width` | `border-width-button` | `--component-button-border-width` |
 | `button.border-width.focus` | `outline-width-button-focus` | `--component-button-border-width-focus` |
 | `button.outline-offset.focus` | `outline-offset-button-focus` | `--component-button-outline-offset-focus` |
+| `button.focus-ring.halo` | `shadow-button-focus-ring-halo` | `--component-button-focus-ring-halo` |
 
 ## De componente · Input
 
@@ -233,6 +240,7 @@ Todos los tokens tienen además su variable CSS en `src/styles/tokens.css`.
 | `input.border-width` | `border-width-input` | `--component-input-border-width` |
 | `input.border-width.focus` | `outline-width-input-focus` | `--component-input-border-width-focus` |
 | `input.outline-offset.focus` | `outline-offset-input-focus` | `--component-input-outline-offset-focus` |
+| `input.focus-ring.halo` | `shadow-input-focus-ring-halo` | `--component-input-focus-ring-halo` |
 | `input.label.color.text.neutral` | `text-input-label-text-neutral` | `--component-input-label-color-text-neutral` |
 | `input.label.typography` | `text-input-label` | `--component-input-label-typography-*` |
 | `input.placeholder.color.text.neutral` | `text-input-placeholder-text-neutral` | `--component-input-placeholder-color-text-neutral` |

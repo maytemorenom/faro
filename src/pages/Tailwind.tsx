@@ -197,7 +197,7 @@ function TailwindPage() {
             </Badge>
           </Card>
           <Card
-            variant="elevated"
+            variant="featured"
             title="Revisión dental"
             description="Martes 15 de diciembre, 10:30"
             icon={IconDental}

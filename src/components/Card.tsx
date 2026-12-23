@@ -10,8 +10,14 @@ export type CardProps = Omit<HTMLAttributes<HTMLDivElement>, 'title'> & {
   icon?: TablerIcon
   /** Contenido opcional al pie de la tarjeta, por ejemplo botones. */
   footer?: ReactNode
-  /** Con borde ('outlined') o con sombra ('elevated'). Por defecto, 'outlined'. */
-  variant?: 'outlined' | 'elevated'
+  /**
+   * Qué papel tiene la tarjeta. Por defecto, 'default'.
+   * - 'default': la tarjeta normal, con borde. Úsala para casi todo: una medicación, una cita, una nota.
+   *   No la uses para lo que tiene que destacar sobre el resto de la pantalla.
+   * - 'featured': la tarjeta que destaca, con sombra. Úsala para lo más importante de una pantalla,
+   *   como la próxima toma o la próxima cita. No la uses para varias tarjetas seguidas: si todo destaca, nada destaca.
+   */
+  variant?: 'default' | 'featured'
 }
 
 export function Card({
@@ -19,7 +25,7 @@ export function Card({
   description,
   icon: Icon,
   footer,
-  variant = 'outlined',
+  variant = 'default',
   className = '',
   children,
   ...rest
@@ -28,8 +34,7 @@ export function Card({
     <div
       className={[
         'flex flex-col gap-card-gap rounded-card-radius bg-card-background-neutral p-card-padding',
-        // En los tokens, outlined se llama default y elevated se llama featured (ADR-004)
-        variant === 'outlined' ? 'border-width-card border-card-border-default' : 'shadow-card-elevation-featured',
+        variant === 'default' ? 'border-width-card border-card-border-default' : 'shadow-card-elevation-featured',
         className,
       ].join(' ')}
       {...rest}

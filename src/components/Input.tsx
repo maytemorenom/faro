@@ -45,7 +45,8 @@ export function Input({
           className={[
             'h-input-height w-full rounded-input-radius border-width-input bg-input-background-neutral px-input-padding-x',
             'text-input text-input-text-neutral placeholder:text-input-placeholder-text-neutral',
-            'focus:outline-solid focus:outline-width-input-focus focus:outline-offset-input-focus',
+            // Anillo doble (ADR-005): el contorno de color va pegado y el anillo blanco, por fuera
+            'focus:outline-solid focus:outline-width-input-focus focus:outline-offset-input-focus focus:shadow-input-focus-ring-halo',
             'disabled:cursor-not-allowed disabled:bg-input-background-neutral-disabled disabled:text-input-text-neutral-disabled',
             error
               ? 'border-input-border-error focus:outline-input-border-error-focus'

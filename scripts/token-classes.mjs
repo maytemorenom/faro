@@ -4,7 +4,7 @@
 // Así las dos partes dicen siempre lo mismo.
 
 /** Grupos que puede tener un token semántico o de componente. */
-export const GROUPS = ['color', 'typography', 'space', 'size', 'radius', 'border-width', 'outline-offset', 'elevation']
+export const GROUPS = ['color', 'typography', 'space', 'size', 'radius', 'border-width', 'outline-offset', 'focus-ring', 'elevation']
 
 /** En los tokens de componente, estos grupos no salen en el nombre de la clase: ya lo dice la utilidad. */
 const IMPLIED_BY_UTILITY = new Set(['color', 'typography', 'space', 'size'])
@@ -98,6 +98,7 @@ export function describe(path) {
       const name = join([...base, ...(keepGroup ? [group] : []), ...rest])
       return { theme: { namespace: 'radius', name }, classes: [`rounded-${name}`] }
     }
+    case 'focus-ring':
     case 'elevation': {
       const name = join([...base, ...(keepGroup ? [group] : []), ...rest])
       return { theme: { namespace: 'shadow', name }, classes: [`shadow-${name}`] }
