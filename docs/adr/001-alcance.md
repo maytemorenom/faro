@@ -5,7 +5,7 @@
 
 ## Estado
 
-**Aceptado** el 8 de diciembre de 2026. Los principios 1 y 2 están aclarados en el [ADR-002 · Capas de tokens](002-capas-de-tokens.md). El principio 2 está cambiado por el [ADR-004 · La variante ghost del Button](004-variante-ghost.md): `ghost` se permite como variante del Button.
+**Aceptado** el 8 de diciembre de 2026. Los principios 1 y 2 están aclarados en el [ADR-002 · Capas de tokens](002-capas-de-tokens.md). El principio 2 está cambiado por el [ADR-004 · La variante ghost del Button](004-variante-ghost.md): `ghost` se permite como variante del Button. El principio 5 está cambiado por el [ADR-005 · Las cuatro reglas de accesibilidad](005-reglas-de-accesibilidad.md): ahora son las cuatro reglas de [`docs/accesibilidad.md`](../accesibilidad.md).
 
 ## Contexto
 
@@ -90,9 +90,7 @@ Las comprobaciones se hacen con **revisión manual de cada PR**, siguiendo esta 
 - [ ] **Nombres:** ninguna variante ni token nuevo lleva un color o una palabra de aspecto, y cada variante nueva tiene su comentario con para qué sirve y cuándo no usarla (principio 2).
 - [ ] **Pantallas:** en `src/screens/` no hay clases de color, borde, radio, sombra ni texto (principio 3).
 - [ ] **Historias:** cada valor de `variant` y `size` y cada estado tiene una historia, y el componente tiene su fila en `docs/componentes.md` (principio 4).
-- [ ] **Contraste:** 4,5:1 en textos y 3:1 en bordes e iconos de controles, medido en Storybook (principio 5).
-- [ ] **Teclado y foco:** todo se alcanza con Tab, se activa con Enter o la barra espaciadora y el foco se ve (principio 5).
-- [ ] **Nombres para lector de pantalla y texto mínimo:** todos los controles tienen nombre, los iconos decorativos llevan `aria-hidden` y no hay `text-xs` (principio 5).
+- [ ] **Accesibilidad:** se cumplen las checklists de las cuatro reglas de [`docs/accesibilidad.md`](../accesibilidad.md): contraste, navegación por teclado, nombre accesible y lectura con lector de pantalla (principio 5 y [ADR-005](005-reglas-de-accesibilidad.md)).
 - [ ] **Sin piezas improvisadas:** la PR no crea a escondidas ningún token, componente o variante que faltaba. Si hacía falta uno, se avisó antes y se decidió crearlo (ver la sección siguiente).
 
 ### Cuando falta una pieza
