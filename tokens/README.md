@@ -80,20 +80,43 @@ Los tokens **semánticos** de color siguen esta fórmula:
 ### Los primitivos y los de componente
 
 - **Primitivos de color:** `color.[escala].[paso]`, por ejemplo `color.gray.500` o `color.brand.700`. Se nombran por cómo son (ADR-002).
-- **De componente:** `[componente].` delante de la fórmula, y en `role` va la **variante** del componente. Por ejemplo, `button.color.background.primary.hover` es el fondo del Button `primary` con el ratón encima.
+- **De componente:** `[componente].` delante de la fórmula, y en `role` va la **variante** del componente. Por ejemplo, `button.color.background.primary.hover` es el fondo del Button `primary` con el ratón encima. Más detalles en [Cómo se nombran los tokens de componente](#cómo-se-nombran-los-tokens-de-componente).
 
 ### Los demás tokens semánticos
 
 | Grupo | Cómo se nombra | Ejemplo |
 | --- | --- | --- |
-| `typography` | `typography.[estilo].[propiedad]`. Estilos: `display`, `heading`, `title`, `body`, `label`, `caption`. Propiedades: `font-size`, `line-height`, `font-weight`. | `typography.body.line-height` |
-| `space` | Por tallas: `none`, `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, `3xl`, `4xl` | `space.md` |
+| `typography` | `typography.[estilo].[propiedad]`. Estilos: `display`, `heading`, `title`, `title-sm`, `body`, `label`, `label-md`, `label-lg`, `caption`. Propiedades: `font-size`, `line-height`, `font-weight`. | `typography.body.line-height` |
+| `space` | Por tallas: `none`, `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, `3xl`, `4xl`. Una talla intermedia se nombra con las dos que la rodean: `xs-sm` (6px), `sm-md` (10px), `2xl-3xl` (40px). | `space.md` |
+| `size` | `size.control.[talla]` para la altura de los controles, `size.icon.[talla]` para los iconos y `size.icon-frame` para el recuadro de un icono destacado | `size.icon.md` |
 | `radius` | Por tallas: `none`, `sm`, `md`, `lg`, `xl`, `full` | `radius.lg` |
 | `border-width` | Por uso: `default`, `strong`, `focus` | `border-width.focus` |
+| `outline-offset` | Separación del contorno de foco, por tallas: `none`, `sm` | `outline-offset.sm` |
 | `elevation` | Por tallas: `sm`, `md`, `lg` | `elevation.md` |
 
 - **`line-height` es siempre un alias** a la escala `primitive.line-height`, nunca una proporción como `1.5`.
-- **No hay tokens de layout**, como anchos de pantalla o columnas.
+- **No hay tokens de layout**, como anchos de pantalla o columnas. La altura de un control o el tamaño de un icono no son layout: van en `size`.
+
+### Cómo se nombran los tokens de componente
+
+Un token de componente sigue el **mismo orden que los semánticos**, con el componente delante:
+
+```
+[componente].[parte].[grupo].[…lo mismo que en el semántico…]
+```
+
+| Parte del nombre | Qué es | Ejemplo |
+| --- | --- | --- |
+| `componente` | El componente, en minúsculas | `button`, `input`, `card`, `badge` |
+| `parte` (opcional) | Una pieza del componente. Sin parte, es el componente entero. | `label`, `hint`, `title`, `footer`, `icon-frame` |
+| `grupo` | El mismo grupo que en los semánticos | `color`, `typography`, `space`, `size`, `radius`, `border-width`, `outline-offset`, `elevation` |
+
+- **En color**, después del grupo va la fórmula `[element].[role].[modifier].[state]`:
+  - en `role` va la **variante** del componente cuando el valor cambia con ella: `button.color.background.danger.hover`;
+  - si el componente no tiene variantes, o el valor es igual en todas, en `role` va el **role semántico**: `input.color.border.error`, `card.title.color.text.neutral`.
+- **En los demás grupos**, después del grupo va para qué sirve y, si cambia con el tamaño, la talla del componente al final: `button.space.padding-x.md`, `button.size.height.lg`, `button.typography.sm.font-size`.
+- **Si un grupo tiene un solo token**, ese token va en `$root` y se llama como el grupo: `button.radius`.
+- **Las variantes se nombran por para qué sirven**, nunca por su aspecto (principio 2 del ADR-001). La única excepción es `ghost` en el Button ([ADR-004](../docs/adr/004-variante-ghost.md)). Las de la Card son `default` y `featured`.
 
 ---
 
@@ -238,4 +261,4 @@ Un alias es un `$value` que apunta a otro token en lugar de llevar un valor. Se 
 
 - **Primitivos:** creados en `tokens.json`. Tienen `$description` en cada grupo, pero **todavía no en cada token**. Se añadirá cuando se vuelva a tocar el archivo.
 - **Semánticos:** creados en `tokens.json`, todos con `$description` y todos alias a primitivos. Se ven en Storybook, en **Fundamentos/Semánticos**.
-- **De componente:** todavía no existen.
+- **De componente:** creados en `tokens.json` para Button, Input, Card y Badge, todos con `$description` y todos alias a semánticos. Se ven en Storybook, al final de **Fundamentos/Semánticos**. Los componentes todavía no los usan.

@@ -347,3 +347,122 @@ export function Elevations({ tokens }: Props) {
     </Wrap>
   )
 }
+
+export function Sizes({ tokens }: Props) {
+  return (
+    <Wrap>
+      {flatten(semantic(tokens).size as Json, 'size').map(([name, token]) => {
+        const value = follow(tokens, token.$value as string).$value as DimensionValue
+        return (
+          <div key={name} style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 12 }}>
+            <div style={{ width: 200, flexShrink: 0 }}>
+              <Name name={name} alias={token.$value as string} />
+            </div>
+            <span style={{ ...muted, ...code, width: 56, flexShrink: 0 }}>{px(value)}</span>
+            <div
+              style={{ height: cssDimension(value), width: cssDimension(value), background: '#cefcf5', border: '1px solid #04b9ac', flexShrink: 0 }}
+            />
+            <span style={muted}>{token.$description}</span>
+          </div>
+        )
+      })}
+    </Wrap>
+  )
+}
+
+export function OutlineOffsets({ tokens }: Props) {
+  return (
+    <Wrap>
+      <div style={grid}>
+        {dimensionTokens(tokens, 'outline-offset').map(({ name, alias, value, description }) => (
+          <div key={name}>
+            <div
+              style={{
+                width: 120,
+                height: 40,
+                borderRadius: 8,
+                border: '1px solid #6a7282',
+                outline: '2px solid #00786f',
+                outlineOffset: cssDimension(value),
+                margin: '4px 4px 10px',
+              }}
+            />
+            <Name name={name} alias={alias} />
+            <div style={{ ...muted, ...code, fontSize: 11 }}>{px(value)}</div>
+            <Description>{description}</Description>
+          </div>
+        ))}
+      </div>
+    </Wrap>
+  )
+}
+
+/** Como flatten, pero también guarda el $type que el token hereda de su grupo. */
+function flattenTyped(group: Json, prefix: string, type?: string): [string, Token, string][] {
+  const ownType = (group.$type as string | undefined) ?? type
+  const result: [string, Token, string][] = []
+  for (const [key, node] of Object.entries(group)) {
+    if (key.startsWith('$') && key !== '$root') continue
+    const name = key === '$root' ? prefix : `${prefix}.${key}`
+    if (isToken(node)) result.push([name, node, ((node as Json).$type as string | undefined) ?? ownType ?? ''])
+    else result.push(...flattenTyped(node as Json, name, ownType))
+  }
+  return result
+}
+
+/** Sigue los alias hasta el valor de verdad. */
+function resolve(tokens: Json, value: unknown): unknown {
+  if (typeof value === 'string' && value.startsWith('{')) return resolve(tokens, follow(tokens, value).$value)
+  if (typeof value === 'object' && value !== null && !Array.isArray(value) && !('colorSpace' in value) && !('unit' in value)) {
+    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, resolve(tokens, v)]))
+  }
+  return value
+}
+
+function Preview({ tokens, token, type }: { tokens: Json; token: Token; type: string }) {
+  const value = resolve(tokens, token.$value)
+  const box: CSSProperties = { width: 40, height: 24, borderRadius: 4, flexShrink: 0 }
+  if (type === 'color')
+    return <div style={{ ...box, background: cssColor(value as ColorValue), border: '1px solid rgb(0 0 0 / 0.15)' }} />
+  if (type === 'dimension') return <span style={{ ...code, width: 40, flexShrink: 0 }}>{px(value as DimensionValue)}</span>
+  if (type === 'fontWeight') return <span style={{ ...code, width: 40, flexShrink: 0, fontWeight: value as number }}>{String(value)}</span>
+  if (type === 'shadow') {
+    const s = value as Record<string, DimensionValue | ColorValue>
+    const d = (k: string) => cssDimension(s[k] as DimensionValue)
+    return <div style={{ ...box, background: '#fff', boxShadow: `${d('offsetX')} ${d('offsetY')} ${d('blur')} ${d('spread')} ${cssColor(s.color as ColorValue)}` }} />
+  }
+  return null
+}
+
+const short2 = (alias: string) => alias.replace(/^\{semantic\.|\}$/g, '').replace(/\.\$root$/, '')
+
+export function ComponentTokens({ tokens, component }: Props & { component: string }) {
+  const group = (tokens.component as Json)[component] as Json
+  return (
+    <Wrap>
+      <p style={{ ...muted, fontSize: 14, marginTop: 0 }}>{group.$description as string}</p>
+      <table style={{ borderCollapse: 'collapse', width: '100%', fontSize: 13 }}>
+        <thead>
+          <tr style={{ textAlign: 'left', borderBottom: '2px solid #e5e7eb' }}>
+            <th style={{ padding: '6px 8px' }}>Valor</th>
+            <th style={{ padding: '6px 8px' }}>Token de componente</th>
+            <th style={{ padding: '6px 8px' }}>→ Semántico</th>
+            <th style={{ padding: '6px 8px' }}>Para qué sirve</th>
+          </tr>
+        </thead>
+        <tbody>
+          {flattenTyped(group, component).map(([name, token, type]) => (
+            <tr key={name} style={{ borderBottom: '1px solid #f3f4f6', verticalAlign: 'middle' }}>
+              <td style={{ padding: '6px 8px' }}>
+                <Preview tokens={tokens} token={token} type={type} />
+              </td>
+              <td style={{ ...code, padding: '6px 8px', fontWeight: 600 }}>{name}</td>
+              <td style={{ ...code, padding: '6px 8px', color: '#4b5563' }}>{short2(token.$value as string)}</td>
+              <td style={{ ...muted, padding: '6px 8px' }}>{token.$description}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </Wrap>
+  )
+}

@@ -4,9 +4,12 @@ import {
   Backgrounds,
   BorderWidths,
   Borders,
+  ComponentTokens,
   Elevations,
   Foregrounds,
+  OutlineOffsets,
   Radii,
+  Sizes,
   Spaces,
   Typography,
 } from './semanticos'
@@ -51,6 +54,12 @@ Cada icono se enseña sobre el fondo en el que se usa, con su contraste. El mín
 
 <Unstyled><Spaces tokens={tokens} /></Unstyled>
 
+## Tamaño
+
+{tokens.semantic.size.$description}
+
+<Unstyled><Sizes tokens={tokens} /></Unstyled>
+
 ## Radio
 
 <Unstyled><Radii tokens={tokens} /></Unstyled>
@@ -59,8 +68,36 @@ Cada icono se enseña sobre el fondo en el que se usa, con su contraste. El mín
 
 <Unstyled><BorderWidths tokens={tokens} /></Unstyled>
 
+## Separación del foco
+
+{tokens.semantic['outline-offset'].$description}
+
+<Unstyled><OutlineOffsets tokens={tokens} /></Unstyled>
+
 ## Elevación
 
 {tokens.semantic.elevation.$description}
 
 <Unstyled><Elevations tokens={tokens} /></Unstyled>
+
+# Tokens de componente
+
+{tokens.component.$description}
+
+Cada fila enseña el valor final, el nombre del token de componente y, con la flecha **→**, el token semántico al que apunta.
+
+## Button
+
+<Unstyled><ComponentTokens tokens={tokens} component="button" /></Unstyled>
+
+## Input
+
+<Unstyled><ComponentTokens tokens={tokens} component="input" /></Unstyled>
+
+## Card
+
+<Unstyled><ComponentTokens tokens={tokens} component="card" /></Unstyled>
+
+## Badge
+
+<Unstyled><ComponentTokens tokens={tokens} component="badge" /></Unstyled>
