@@ -13,7 +13,7 @@ Los tokens se organizan en tres niveles. Cada uno es un grupo de primer nivel en
 | Nivel | Grupo en `tokens.json` | Para qué sirve | Cómo se nombra | Su `$value` es… |
 | --- | --- | --- | --- | --- |
 | **Primitivo** | `primitive` | Guarda todos los valores disponibles: la paleta, las escalas… | Por **cómo es** el valor: `color.brand.700`, `spacing.400` | **Un valor de verdad**, por ejemplo un color o una medida |
-| **Semántico** | `semantic` | Dice **para qué** se usa un valor en todo el design system | Por **para qué sirve**, con la [fórmula de color](#2-cómo-se-nombran-los-tokens-de-color): `color.background.primary` | **Un alias a un primitivo** |
+| **Semántico** | `semantic` | Dice **para qué** se usa un valor en todo el design system | Por **para qué sirve**, con la [fórmula de color](#2-cómo-se-nombran-los-tokens-de-color): `color.background.brand` | **Un alias a un primitivo** |
 | **De componente** | `component` | Dice qué valor usa **una parte concreta de un componente** | Por **componente** y luego por para qué sirve: `button.color.background.primary` | **Un alias a un semántico** |
 
 ### Cada nivel solo apunta al de abajo
@@ -48,15 +48,16 @@ Los tokens **semánticos** de color siguen esta fórmula:
 | --- | --- | --- | --- |
 | `category` | Qué tipo de token es | `color` | Sí |
 | `element` | Qué parte pinta | `background` (fondo), `text` (texto), `border` (borde), `icon` (icono) | Sí |
-| `role` | Qué significa | `neutral`, `primary` (la marca y la acción principal), `danger` (error o acción peligrosa), `warning` (aviso), `success` (todo bien), `info` (información) | Sí |
-| `modifier` | Cuánto destaca | `subtle` (suave), `strong` (fuerte), `inverse` (para ir encima de un fondo fuerte). Sin modificador es el normal. | No |
-| `state` | En qué momento | `hover` (con el ratón encima), `active` (pulsado), `focus` (con el foco del teclado), `disabled` (desactivado). Sin estado es el de reposo. | No |
+| `role` | Qué significa | `neutral`, `brand` (la marca y la acción principal), `info` (información), `success` (todo bien), `warning` (aviso), `error` (error o acción peligrosa). Solo en `border`: `focus` (el contorno que aparece al llegar con el teclado). | Sí |
+| `modifier` | Cuánto destaca | `subtle` (suave), `strong` (fuerte), `inverted` (invertido: un fondo oscuro, o un texto o icono que va encima de un fondo fuerte). Sin modificador es el normal. | No |
+| `state` | En qué momento | `hover` (con el ratón encima), `pressed` (pulsado), `focus` (con el foco del teclado), `disabled` (desactivado). Sin estado es el de reposo. | No |
 
 **Reglas:**
 
 - Todo en **minúsculas** y en **inglés**. Si una parte necesita dos palabras, se unen con un guion (`-`), nunca con un punto, porque el punto separa las partes.
 - Las partes van **siempre en este orden**.
-- Si no hace falta, se quita `modifier` o `state`, pero nunca se cambia el orden. Como las listas de modificadores y de estados no comparten ninguna palabra, siempre se sabe cuál es cuál: en `color.background.primary.hover`, `hover` es un estado.
+- Si no hace falta, se quita `modifier` o `state`, pero nunca se cambia el orden. Como las listas de modificadores y de estados no comparten ninguna palabra, siempre se sabe cuál es cuál: en `color.background.brand.hover`, `hover` es un estado.
+- `focus` aparece como role y como estado, pero nunca se confunde porque va en sitios distintos: en tercera posición es el role (`color.border.focus`, el contorno de foco) y al final es un estado.
 - **No se inventan valores** fuera de las listas. Si hace falta uno nuevo (otro `role`, otro `state`…), se añade primero a esta tabla en su propia PR.
 - Ningún nombre semántico lleva un color ni una palabra de aspecto (`red`, `teal`, `rounded`…), como pide el principio 2 del ADR-001.
 
@@ -64,21 +65,35 @@ Los tokens **semánticos** de color siguen esta fórmula:
 
 | Token | Para qué sirve |
 | --- | --- |
-| `color.background.primary` | Fondo de la acción principal |
-| `color.background.primary.hover` | Ese mismo fondo con el ratón encima |
+| `color.background.brand` | Fondo de la acción principal |
+| `color.background.brand.hover` | Ese mismo fondo con el ratón encima |
 | `color.background.neutral.subtle` | Fondo suave para separar zonas |
 | `color.text.neutral` | Texto normal |
 | `color.text.neutral.subtle` | Texto secundario, como una ayuda |
-| `color.text.neutral.inverse` | Texto encima de un fondo fuerte, como el de un botón principal |
-| `color.text.danger` | Texto de error |
-| `color.border.neutral` | Borde normal de un campo |
-| `color.border.danger` | Borde de un campo con error |
+| `color.text.brand.inverted` | Texto encima del fondo de la marca, como el de un botón principal |
+| `color.text.error` | Texto de error |
+| `color.border.neutral.strong` | Borde de un campo |
+| `color.border.error` | Borde de un campo con error |
+| `color.border.focus` | Contorno de foco |
 | `color.icon.success` | Icono que confirma que algo ha ido bien |
 
 ### Los primitivos y los de componente
 
 - **Primitivos de color:** `color.[escala].[paso]`, por ejemplo `color.gray.500` o `color.brand.700`. Se nombran por cómo son (ADR-002).
 - **De componente:** `[componente].` delante de la fórmula, y en `role` va la **variante** del componente. Por ejemplo, `button.color.background.primary.hover` es el fondo del Button `primary` con el ratón encima.
+
+### Los demás tokens semánticos
+
+| Grupo | Cómo se nombra | Ejemplo |
+| --- | --- | --- |
+| `typography` | `typography.[estilo].[propiedad]`. Estilos: `display`, `heading`, `title`, `body`, `label`, `caption`. Propiedades: `font-size`, `line-height`, `font-weight`. | `typography.body.line-height` |
+| `space` | Por tallas: `none`, `2xs`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, `3xl`, `4xl` | `space.md` |
+| `radius` | Por tallas: `none`, `sm`, `md`, `lg`, `xl`, `full` | `radius.lg` |
+| `border-width` | Por uso: `default`, `strong`, `focus` | `border-width.focus` |
+| `elevation` | Por tallas: `sm`, `md`, `lg` | `elevation.md` |
+
+- **`line-height` es siempre un alias** a la escala `primitive.line-height`, nunca una proporción como `1.5`.
+- **No hay tokens de layout**, como anchos de pantalla o columnas.
 
 ---
 
@@ -121,6 +136,50 @@ Tipos que usamos y cómo se escribe su valor:
 | `dimension` | Medidas: espaciado, radio, bordes, tamaños de texto, interlineado, sombras, breakpoints | `{ "value": 1, "unit": "rem" }` o `{ "value": 2, "unit": "px" }` |
 | `fontFamily` | Tipografías | Lista de nombres: `["Atkinson Hyperlegible", "sans-serif"]` |
 | `fontWeight` | Pesos de texto | Número: `400` |
+| `shadow` | Sombras | `{ "color", "offsetX", "offsetY", "blur", "spread" }`, cada parte con un alias a `primitive.shadow` |
+
+### Excepción: los estilos de texto
+
+Cada estilo de `typography` (por ejemplo `typography.body`) reúne tres tipos de valor: un tamaño (`dimension`), un interlineado (`dimension`) y un peso (`fontWeight`). Como un grupo solo puede tener un `$type`, **en estos estilos cada token lleva su propio `$type`**:
+
+```json
+"body": {
+  "$description": "Texto normal de lectura.",
+  "font-size":   { "$type": "dimension",  "$value": "{primitive.font-size.base}",  "$description": "Tamaño del estilo body." },
+  "line-height": { "$type": "dimension",  "$value": "{primitive.line-height.600}", "$description": "Interlineado del estilo body." },
+  "font-weight": { "$type": "fontWeight", "$value": "{primitive.font-weight.400}", "$description": "Peso del estilo body." }
+}
+```
+
+### Un nombre que es token y grupo a la vez: `$root`
+
+A veces un nombre es un token y además tiene otros debajo. Por ejemplo, `color.background.neutral` es un token, y también existe `color.background.neutral.subtle`. En DTCG un token no puede contener otros, así que el token del propio grupo se guarda en la clave reservada **`$root`**:
+
+```json
+"neutral": {
+  "$root":  { "$value": "{primitive.color.gray.50}",  "$description": "Fondo general." },
+  "subtle": { "$value": "{primitive.color.gray.100}", "$description": "Fondo suave." }
+}
+```
+
+El token se sigue llamando `color.background.neutral`. En un alias se escribe con `$root`: `{semantic.color.background.neutral.$root}`.
+
+### Las sombras se montan con piezas
+
+Una sombra (`$type: shadow`) tiene cinco partes, y cada parte es un alias a una pieza de `primitive.shadow`:
+
+```json
+"sm": {
+  "$value": {
+    "color":   "{primitive.shadow.color.10}",
+    "offsetX": "{primitive.shadow.offset.0}",
+    "offsetY": "{primitive.shadow.offset.100}",
+    "blur":    "{primitive.shadow.blur.200}",
+    "spread":  "{primitive.shadow.offset.0}"
+  },
+  "$description": "Sombra suave para tarjetas."
+}
+```
 
 ### Los alias se escriben `{ruta.del.token}`
 
@@ -131,7 +190,7 @@ Un alias es un `$value` que apunta a otro token en lugar de llevar un valor. Se 
   "color": {
     "$type": "color",
     "background": {
-      "primary": {
+      "brand": {
         "$value": "{primitive.color.brand.700}",
         "$description": "Fondo de la acción principal."
       }
@@ -144,7 +203,7 @@ Un alias es un `$value` que apunta a otro token en lugar de llevar un valor. Se 
       "$type": "color",
       "background": {
         "primary": {
-          "$value": "{semantic.color.background.primary}",
+          "$value": "{semantic.color.background.brand}",
           "$description": "Fondo del Button primary."
         }
       }
@@ -178,5 +237,5 @@ Un alias es un `$value` que apunta a otro token en lugar de llevar un valor. Se 
 ## Estado actual
 
 - **Primitivos:** creados en `tokens.json`. Tienen `$description` en cada grupo, pero **todavía no en cada token**. Se añadirá cuando se vuelva a tocar el archivo.
-- **Semánticos:** todavía no existen.
+- **Semánticos:** creados en `tokens.json`, todos con `$description` y todos alias a primitivos. Se ven en Storybook, en **Fundamentos/Semánticos**.
 - **De componente:** todavía no existen.
