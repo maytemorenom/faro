@@ -40,4 +40,5 @@ Las decisiones del design system viven en `docs/adr/`, una por archivo (ADR = re
 ADR actuales:
 
 - [ADR-001 · Alcance y principios](docs/adr/001-alcance.md): qué entra y qué no en Faro, los 5 principios, cómo se comprueban y qué hacer cuando falta una pieza.
-- [ADR-002 · Capas de tokens](docs/adr/002-capas-de-tokens.md): tokens primitivos (por cómo son) y semánticos (por para qué sirven); los componentes solo usan los semánticos.
+- [ADR-002 · Capas de tokens](docs/adr/002-capas-de-tokens.md): tokens primitivos (por cómo son) y semánticos (por para qué sirven). Cambiado por el ADR-003.
+- [ADR-003 · Tokens de componente](docs/adr/003-tokens-de-componente.md): tres niveles (primitive, semantic y component), cada uno solo apunta al de abajo; los componentes solo usan sus tokens de componente. El manual está en [`tokens/README.md`](tokens/README.md).
