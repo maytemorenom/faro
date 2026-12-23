@@ -1,0 +1,66 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks'
+import tokens from '../../tokens/tokens.json'
+import {
+  Backgrounds,
+  BorderWidths,
+  Borders,
+  Elevations,
+  Foregrounds,
+  Radii,
+  Spaces,
+  Typography,
+} from './semanticos'
+
+{/* Esta página no tiene valores propios: lee tokens/tokens.json, sigue cada alias hasta su primitivo y lo pinta. Para cambiar un valor, edita ese archivo. */}
+
+<Meta title="Fundamentos/Semánticos" />
+
+# Semánticos
+
+{tokens.semantic.$description}
+
+Cada token enseña su nombre y, debajo, la flecha **→** con el primitivo al que apunta. Todo sale de `tokens/tokens.json`.
+
+## Color de fondo
+
+<Unstyled><Backgrounds tokens={tokens} /></Unstyled>
+
+## Color de texto
+
+Cada texto se enseña sobre el fondo en el que se usa, con su contraste. El mínimo para texto es 4,5:1 (ADR-001).
+
+<Unstyled><Foregrounds tokens={tokens} element="text" /></Unstyled>
+
+## Color de icono
+
+Cada icono se enseña sobre el fondo en el que se usa, con su contraste. El mínimo para iconos de controles es 3:1 (ADR-001).
+
+<Unstyled><Foregrounds tokens={tokens} element="icon" /></Unstyled>
+
+## Color de borde
+
+<Unstyled><Borders tokens={tokens} /></Unstyled>
+
+## Tipografía
+
+{tokens.semantic.typography.$description}
+
+<Unstyled><Typography tokens={tokens} /></Unstyled>
+
+## Espacio
+
+<Unstyled><Spaces tokens={tokens} /></Unstyled>
+
+## Radio
+
+<Unstyled><Radii tokens={tokens} /></Unstyled>
+
+## Grosor de borde
+
+<Unstyled><BorderWidths tokens={tokens} /></Unstyled>
+
+## Elevación
+
+{tokens.semantic.elevation.$description}
+
+<Unstyled><Elevations tokens={tokens} /></Unstyled>

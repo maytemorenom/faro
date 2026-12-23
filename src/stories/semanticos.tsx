@@ -1,0 +1,349 @@
+// Bloques visuales de la página Fundamentos/Semánticos de Storybook.
+// No tienen valores propios: leen tokens/tokens.json, siguen cada alias hasta
+// su primitivo y pintan el resultado.
+import type { CSSProperties, ReactNode } from 'react'
+import { IconHeartbeat } from '@tabler/icons-react'
+
+type Json = { [key: string]: unknown }
+type ColorValue = { colorSpace: 'oklch' | 'srgb'; components: number[]; alpha?: number; hex: string }
+type DimensionValue = { value: number; unit: 'px' | 'rem' }
+type Token = { $value: unknown; $description?: string }
+type ShadowValue = { color: string; offsetX: string; offsetY: string; blur: string; spread: string }
+
+const isToken = (node: unknown): node is Token =>
+  typeof node === 'object' && node !== null && '$value' in node
+
+/** Recorre un grupo y devuelve sus tokens con su nombre ($root es el propio grupo). */
+function flatten(group: Json, prefix: string): [string, Token][] {
+  const result: [string, Token][] = []
+  for (const [key, node] of Object.entries(group)) {
+    if (key.startsWith('$') && key !== '$root') continue
+    const name = key === '$root' ? prefix : `${prefix}.${key}`
+    if (isToken(node)) result.push([name, node])
+    else result.push(...flatten(node as Json, name))
+  }
+  return result
+}
+
+/** Sigue un alias {ruta.del.token} y devuelve el token al que apunta. */
+function follow(tokens: Json, alias: string): Token {
+  const path = alias.replace(/^\{|\}$/g, '').split('.')
+  let node: unknown = tokens
+  for (const part of path) node = (node as Json)[part]
+  if (!isToken(node)) throw new Error(`El alias ${alias} no apunta a un token`)
+  return node
+}
+
+const short = (alias: string) => alias.replace(/^\{primitive\.|\}$/g, '')
+
+function cssColor(color: ColorValue) {
+  const alpha = color.alpha ?? 1
+  if (color.colorSpace === 'oklch') {
+    const [l, c, h] = color.components
+    return `oklch(${l} ${c} ${h} / ${alpha})`
+  }
+  const [r, g, b] = color.components.map((value) => Math.round(value * 255))
+  return `rgb(${r} ${g} ${b} / ${alpha})`
+}
+
+const cssDimension = (d: DimensionValue) => `${d.value}${d.unit}`
+const px = (d: DimensionValue) => (d.unit === 'rem' ? `${d.value * 16}px` : `${d.value}px`)
+
+// Contraste según WCAG, a partir de un color OKLCH
+function luminance(color: ColorValue) {
+  const [L, C, H] = color.components
+  const a = C * Math.cos((H * Math.PI) / 180)
+  const b = C * Math.sin((H * Math.PI) / 180)
+  const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3
+  const m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3
+  const s = (L - 0.0894841775 * a - 1.291485548 * b) ** 3
+  const linear = [
+    4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+    -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+    -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s,
+  ].map((v) => Math.min(Math.max(v, 0), 1))
+  const [r, g, bl] = linear
+  return 0.2126 * r + 0.7152 * g + 0.0722 * bl
+}
+function contrast(a: ColorValue, b: ColorValue) {
+  const [x, y] = [luminance(a), luminance(b)]
+  return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05)
+}
+
+const ui: CSSProperties = { fontFamily: 'ui-sans-serif, system-ui, sans-serif', color: '#1f2937' }
+const code: CSSProperties = { fontFamily: 'ui-monospace, Menlo, monospace', fontSize: 12 }
+const muted: CSSProperties = { ...ui, fontSize: 12, color: '#4b5563' }
+const grid: CSSProperties = { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 16 }
+
+function Name({ name, alias }: { name: string; alias?: string }) {
+  return (
+    <div>
+      <div style={{ ...code, fontWeight: 600 }}>{name}</div>
+      {alias && <div style={{ ...muted, ...code, fontSize: 11 }}>→ {short(alias)}</div>}
+    </div>
+  )
+}
+
+function Description({ children }: { children?: string }) {
+  return children ? <p style={{ ...muted, margin: '4px 0 0' }}>{children}</p> : null
+}
+
+function Wrap({ children }: { children: ReactNode }) {
+  return <div style={{ ...ui, marginBottom: 32 }}>{children}</div>
+}
+
+type Props = { tokens: Json }
+const semantic = (tokens: Json) => tokens.semantic as Json
+const colorGroup = (tokens: Json, element: string) => (semantic(tokens).color as Json)[element] as Json
+const colorOf = (tokens: Json, alias: string) => follow(tokens, alias).$value as ColorValue
+/** El valor de un token semántico de color por su nombre, por ejemplo background.brand */
+function semanticColor(tokens: Json, name: string): ColorValue {
+  const [element] = name.split('.')
+  const found = flatten(colorGroup(tokens, element), element).find(([n]) => n === name)
+  if (!found) throw new Error(`No existe color.${name}`)
+  return colorOf(tokens, found[1].$value as string)
+}
+
+export function Backgrounds({ tokens }: Props) {
+  return (
+    <Wrap>
+      <div style={grid}>
+        {flatten(colorGroup(tokens, 'background'), 'color.background').map(([name, token]) => (
+          <div key={name}>
+            <div
+              style={{
+                height: 56,
+                borderRadius: 8,
+                background: cssColor(colorOf(tokens, token.$value as string)),
+                border: '1px solid rgb(0 0 0 / 0.1)',
+                marginBottom: 6,
+              }}
+            />
+            <Name name={name} alias={token.$value as string} />
+            <Description>{token.$description}</Description>
+          </div>
+        ))}
+      </div>
+    </Wrap>
+  )
+}
+
+/** Sobre qué fondo se enseña un texto o un icono */
+function pairedBackground(name: string) {
+  const [, , role, modifier] = name.split('.')
+  if (modifier === 'inverted') return role === 'neutral' ? 'background.neutral.inverted' : `background.${role}`
+  return 'background.neutral'
+}
+
+export function Foregrounds({ tokens, element }: Props & { element: 'text' | 'icon' }) {
+  return (
+    <Wrap>
+      <div style={grid}>
+        {flatten(colorGroup(tokens, element), `color.${element}`).map(([name, token]) => {
+          const fg = colorOf(tokens, token.$value as string)
+          const bgName = pairedBackground(name)
+          const bg = semanticColor(tokens, bgName)
+          const ratio = contrast(fg, bg)
+          const disabled = name.endsWith('.disabled')
+          const minimum = element === 'text' ? 4.5 : 3
+          return (
+            <div key={name}>
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 8,
+                  padding: '14px 16px',
+                  borderRadius: 8,
+                  background: cssColor(bg),
+                  color: cssColor(fg),
+                  border: '1px solid rgb(0 0 0 / 0.1)',
+                  marginBottom: 6,
+                  fontSize: 16,
+                }}
+              >
+                {element === 'icon' ? <IconHeartbeat size={24} aria-hidden="true" /> : null}
+                <span>{element === 'text' ? 'Tu próxima cita es el martes' : 'Icono de ejemplo'}</span>
+              </div>
+              <Name name={name} alias={token.$value as string} />
+              <div style={{ ...muted, ...code, fontSize: 11 }}>
+                sobre color.{bgName} · {ratio.toFixed(2)}:1{' '}
+                {disabled ? '(desactivado: no cuenta)' : ratio >= minimum ? `✅ (mínimo ${minimum}:1)` : `❌ (mínimo ${minimum}:1)`}
+              </div>
+              <Description>{token.$description}</Description>
+            </div>
+          )
+        })}
+      </div>
+    </Wrap>
+  )
+}
+
+export function Borders({ tokens }: Props) {
+  const width = follow(tokens, (semantic(tokens)['border-width'] as Json & { default: Token }).default.$value as string)
+    .$value as DimensionValue
+  const focusWidth = follow(tokens, (semantic(tokens)['border-width'] as Json & { focus: Token }).focus.$value as string)
+    .$value as DimensionValue
+  const bg = semanticColor(tokens, 'background.neutral')
+  return (
+    <Wrap>
+      <div style={grid}>
+        {flatten(colorGroup(tokens, 'border'), 'color.border').map(([name, token]) => {
+          const color = colorOf(tokens, token.$value as string)
+          const isFocus = name.endsWith('.focus')
+          return (
+            <div key={name}>
+              <div
+                style={{
+                  height: 56,
+                  borderRadius: 8,
+                  background: cssColor(bg),
+                  marginBottom: 6,
+                  ...(isFocus
+                    ? { outline: `${cssDimension(focusWidth)} solid ${cssColor(color)}`, outlineOffset: 2, border: '1px solid #d1d5dc' }
+                    : { border: `${cssDimension(width)} solid ${cssColor(color)}` }),
+                }}
+              />
+              <Name name={name} alias={token.$value as string} />
+              <div style={{ ...muted, ...code, fontSize: 11 }}>
+                sobre color.background.neutral · {contrast(color, bg).toFixed(2)}:1
+              </div>
+              <Description>{token.$description}</Description>
+            </div>
+          )
+        })}
+      </div>
+    </Wrap>
+  )
+}
+
+export function Typography({ tokens }: Props) {
+  const typography = semantic(tokens).typography as Json
+  const family = ((tokens.primitive as Json)['font-family'] as Json & { sans: Token }).sans.$value as string[]
+  return (
+    <Wrap>
+      {Object.entries(typography)
+        .filter(([key]) => !key.startsWith('$'))
+        .map(([name, style]) => {
+          const s = style as Json & { $description: string; 'font-size': Token; 'line-height': Token; 'font-weight': Token }
+          const size = follow(tokens, s['font-size'].$value as string).$value as DimensionValue
+          const lineHeight = follow(tokens, s['line-height'].$value as string).$value as DimensionValue
+          const weight = follow(tokens, s['font-weight'].$value as string).$value as number
+          return (
+            <div key={name} style={{ marginBottom: 24, borderBottom: '1px solid #e5e7eb', paddingBottom: 16 }}>
+              <div
+                style={{
+                  fontFamily: family.join(', '),
+                  fontSize: cssDimension(size),
+                  lineHeight: cssDimension(lineHeight),
+                  fontWeight: weight,
+                  color: '#101828',
+                }}
+              >
+                Tu revisión de la vista es el 15 de enero
+              </div>
+              <div style={{ ...code, fontWeight: 600, marginTop: 8 }}>typography.{name}</div>
+              <div style={{ ...muted, ...code, fontSize: 11 }}>
+                font-size → {short(s['font-size'].$value as string)} ({px(size)}) · line-height →{' '}
+                {short(s['line-height'].$value as string)} ({px(lineHeight)}) · font-weight →{' '}
+                {short(s['font-weight'].$value as string)}
+              </div>
+              <Description>{s.$description}</Description>
+            </div>
+          )
+        })}
+    </Wrap>
+  )
+}
+
+function dimensionTokens(tokens: Json, group: string) {
+  return flatten(semantic(tokens)[group] as Json, group).map(([name, token]) => ({
+    name,
+    alias: token.$value as string,
+    value: follow(tokens, token.$value as string).$value as DimensionValue,
+    description: token.$description,
+  }))
+}
+
+export function Spaces({ tokens }: Props) {
+  return (
+    <Wrap>
+      {dimensionTokens(tokens, 'space').map(({ name, alias, value, description }) => (
+        <div key={name} style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 12 }}>
+          <div style={{ width: 200, flexShrink: 0 }}>
+            <Name name={name} alias={alias} />
+          </div>
+          <span style={{ ...muted, ...code, width: 56, flexShrink: 0 }}>{px(value)}</span>
+          <div style={{ height: 16, width: cssDimension(value), background: '#0ad3c4', borderRadius: 2, flexShrink: 0 }} />
+          <span style={muted}>{description}</span>
+        </div>
+      ))}
+    </Wrap>
+  )
+}
+
+export function Radii({ tokens }: Props) {
+  return (
+    <Wrap>
+      <div style={grid}>
+        {dimensionTokens(tokens, 'radius').map(({ name, alias, value, description }) => (
+          <div key={name}>
+            <div
+              style={{ width: 120, height: 72, borderRadius: cssDimension(value), background: '#cefcf5', border: '2px solid #04b9ac', marginBottom: 6 }}
+            />
+            <Name name={name} alias={alias} />
+            <Description>{description}</Description>
+          </div>
+        ))}
+      </div>
+    </Wrap>
+  )
+}
+
+export function BorderWidths({ tokens }: Props) {
+  return (
+    <Wrap>
+      <div style={grid}>
+        {dimensionTokens(tokens, 'border-width').map(({ name, alias, value, description }) => (
+          <div key={name}>
+            <div style={{ width: 120, height: 72, borderRadius: 8, border: `${cssDimension(value)} solid #1f2937`, marginBottom: 6 }} />
+            <Name name={name} alias={alias} />
+            <div style={{ ...muted, ...code, fontSize: 11 }}>{px(value)}</div>
+            <Description>{description}</Description>
+          </div>
+        ))}
+      </div>
+    </Wrap>
+  )
+}
+
+export function Elevations({ tokens }: Props) {
+  const elevation = semantic(tokens).elevation as Json
+  return (
+    <Wrap>
+      <div style={{ ...grid, padding: '8px 0' }}>
+        {flatten(elevation, 'elevation').map(([name, token]) => {
+          const parts = token.$value as ShadowValue
+          const d = (alias: string) => cssDimension(follow(tokens, alias).$value as DimensionValue)
+          const shadow = `${d(parts.offsetX)} ${d(parts.offsetY)} ${d(parts.blur)} ${d(parts.spread)} ${cssColor(follow(tokens, parts.color).$value as ColorValue)}`
+          return (
+            <div key={name}>
+              <div style={{ height: 88, borderRadius: 12, background: '#fff', boxShadow: shadow, marginBottom: 14 }} />
+              <Name name={name} />
+              <div style={{ ...muted, ...code, fontSize: 11, lineHeight: 1.5 }}>
+                offsetY → {short(parts.offsetY)}
+                <br />
+                blur → {short(parts.blur)}
+                <br />
+                color → {short(parts.color)}
+                <br />
+                offsetX y spread → {short(parts.offsetX)}
+              </div>
+              <Description>{token.$description}</Description>
+            </div>
+          )
+        })}
+      </div>
+    </Wrap>
+  )
+}
