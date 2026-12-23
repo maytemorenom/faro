@@ -121,6 +121,7 @@
   --radius-radius-lg: var(--semantic-radius-lg);
   --radius-radius-xl: var(--semantic-radius-xl);
   --radius-radius-full: var(--semantic-radius-full);
+  --shadow-focus-ring-halo: var(--semantic-focus-ring-halo);
   --shadow-elevation-sm: var(--semantic-elevation-sm);
   --shadow-elevation-md: var(--semantic-elevation-md);
   --shadow-elevation-lg: var(--semantic-elevation-lg);
@@ -179,6 +180,7 @@
   --spacing-button-icon-md: var(--component-button-size-icon-md);
   --spacing-button-icon-lg: var(--component-button-size-icon-lg);
   --radius-button-radius: var(--component-button-radius);
+  --shadow-button-focus-ring-halo: var(--component-button-focus-ring-halo);
   --color-input-background-neutral: var(--component-input-color-background-neutral);
   --color-input-background-neutral-disabled: var(--component-input-color-background-neutral-disabled);
   --color-input-text-neutral: var(--component-input-color-text-neutral);
@@ -198,6 +200,7 @@
   --spacing-input-height: var(--component-input-size-height);
   --spacing-input-icon: var(--component-input-size-icon);
   --radius-input-radius: var(--component-input-radius);
+  --shadow-input-focus-ring-halo: var(--component-input-focus-ring-halo);
   --color-input-label-text-neutral: var(--component-input-label-color-text-neutral);
   --text-input-label: var(--component-input-label-typography-font-size);
   --text-input-label--line-height: var(--component-input-label-typography-line-height);

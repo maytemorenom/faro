@@ -27,6 +27,6 @@ Al crear los tokens de componente, la variante va en el nombre del token, por ej
 - Los tokens del Button usan `ghost`: `button.color.text.ghost`, `button.color.background.ghost.hover`…
 - La lista de comprobación de cada PR acepta `ghost` en el Button, y solo ahí.
 
-**Lo que tenemos que hacer:**
+**Hecho:**
 
-- **Cambiar en el código de la Card** `outlined` por `default` y `elevated` por `featured`, con sus historias, cuando se conecten los componentes a sus tokens.
+- **La Card ya usa** `default` y `featured` en el código y en sus historias. `outlined` y `elevated` ya no existen.

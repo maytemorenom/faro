@@ -41,8 +41,11 @@ El principio 5 pasa a ser **cuatro reglas**, explicadas con ejemplos y checklist
 - La lista de comprobación de cada PR del ADR-001 usa las checklists de `docs/accesibilidad.md`.
 - Al seguir estas reglas, las pantallas también tienen trabajo: ordenar sus encabezados y dar texto alternativo a sus imágenes.
 
-**Lo que tenemos que hacer:**
+**Hecho:**
 
-- **Crear el anillo de foco doble**:
-  - añadir los tokens del anillo blanco (en los primitivos no hay blanco puro);
-  - cambiar Button e Input, que hoy tienen un solo contorno de color.
+- **El anillo de foco doble**, en Button e Input:
+  - el primitivo `color.white` (blanco puro);
+  - el semántico `focus-ring.halo`, un anillo blanco de 6px;
+  - el contorno de color de 2px va separado 2px del elemento, y el blanco rellena ese hueco y asoma por fuera.
+
+  El hueco hace falta: sin él, el contorno de color se funde con el Button primary y el blanco con la página, y el foco no se ve.

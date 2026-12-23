@@ -13,6 +13,7 @@
   --primitive-color-gray-800: oklch(0.278 0.033 256.848);
   --primitive-color-gray-900: oklch(0.21 0.034 264.665);
   --primitive-color-gray-950: oklch(0.13 0.028 261.692);
+  --primitive-color-white: oklch(1 0 0);
   --primitive-color-blue-50: oklch(0.97 0.014 254.604);
   --primitive-color-blue-100: oklch(0.932 0.032 255.585);
   --primitive-color-blue-200: oklch(0.882 0.059 254.128);
@@ -128,7 +129,9 @@
   --primitive-shadow-offset-100: 1px;
   --primitive-shadow-offset-200: 2px;
   --primitive-shadow-offset-400: 4px;
+  --primitive-shadow-offset-600: 6px;
   --primitive-shadow-offset-800: 8px;
+  --primitive-shadow-blur-0: 0px;
   --primitive-shadow-blur-100: 1px;
   --primitive-shadow-blur-200: 2px;
   --primitive-shadow-blur-400: 4px;
@@ -263,6 +266,7 @@
   --semantic-border-width-focus: var(--primitive-border-width-2);
   --semantic-outline-offset-none: var(--primitive-spacing-0);
   --semantic-outline-offset-sm: var(--primitive-spacing-050);
+  --semantic-focus-ring-halo: var(--primitive-shadow-offset-0) var(--primitive-shadow-offset-0) var(--primitive-shadow-blur-0) var(--primitive-shadow-offset-600) var(--primitive-color-white);
   --semantic-elevation-sm: var(--primitive-shadow-offset-0) var(--primitive-shadow-offset-100) var(--primitive-shadow-blur-200) var(--primitive-shadow-offset-0) var(--primitive-shadow-color-10);
   --semantic-elevation-md: var(--primitive-shadow-offset-0) var(--primitive-shadow-offset-400) var(--primitive-shadow-blur-800) var(--primitive-shadow-offset-0) var(--primitive-shadow-color-10);
   --semantic-elevation-lg: var(--primitive-shadow-offset-0) var(--primitive-shadow-offset-800) var(--primitive-shadow-blur-1600) var(--primitive-shadow-offset-0) var(--primitive-shadow-color-25);
@@ -326,6 +330,7 @@
   --component-button-border-width: var(--semantic-border-width-default);
   --component-button-border-width-focus: var(--semantic-border-width-focus);
   --component-button-outline-offset-focus: var(--semantic-outline-offset-sm);
+  --component-button-focus-ring-halo: var(--semantic-focus-ring-halo);
   --component-input-color-background-neutral: var(--semantic-color-background-neutral);
   --component-input-color-background-neutral-disabled: var(--semantic-color-background-neutral-disabled);
   --component-input-color-text-neutral: var(--semantic-color-text-neutral);
@@ -347,7 +352,8 @@
   --component-input-radius: var(--semantic-radius-md);
   --component-input-border-width: var(--semantic-border-width-default);
   --component-input-border-width-focus: var(--semantic-border-width-focus);
-  --component-input-outline-offset-focus: var(--semantic-outline-offset-none);
+  --component-input-outline-offset-focus: var(--semantic-outline-offset-sm);
+  --component-input-focus-ring-halo: var(--semantic-focus-ring-halo);
   --component-input-label-color-text-neutral: var(--semantic-color-text-neutral);
   --component-input-label-typography-font-size: var(--semantic-typography-label-font-size);
   --component-input-label-typography-line-height: var(--semantic-typography-label-line-height);

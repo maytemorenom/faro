@@ -105,7 +105,7 @@ for (const { path: p, info } of described) {
 }
 
 // ---------- docs/tokens.md ----------
-const GROUP_TITLES = { color: 'Color', typography: 'Tipografía', space: 'Espacio', size: 'Tamaño', radius: 'Radio', 'border-width': 'Grosor de borde', 'outline-offset': 'Separación del foco', elevation: 'Elevación' }
+const GROUP_TITLES = { color: 'Color', typography: 'Tipografía', space: 'Espacio', size: 'Tamaño', radius: 'Radio', 'border-width': 'Grosor de borde', 'outline-offset': 'Separación del foco', 'focus-ring': 'Anillo de foco', elevation: 'Elevación' }
 let docs = `<!-- ${HEADER} -->\n\n# Tokens y clases de Tailwind\n\nCada token semántico y de componente tiene una clase de Tailwind. La clase es **la utilidad de Tailwind** (\`bg-\`, \`text-\`, \`p-\`, \`rounded-\`…) **más el nombre del token**. Los primitivos no tienen clase: solo los usan los semánticos.\n\nLos estilos de texto son una sola clase \`text-…\` que pone a la vez el tamaño, el interlineado y el peso.\n\nTodos los tokens tienen además su variable CSS en \`src/styles/tokens.css\`.\n`
 const docsRows = new Map()
 for (const { path: p, info } of described) {

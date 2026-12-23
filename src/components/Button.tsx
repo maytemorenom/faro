@@ -90,6 +90,8 @@ export function Button({
       className={[
         'group inline-flex cursor-pointer items-center justify-center rounded-button-radius transition-colors',
         'focus-visible:outline-solid focus-visible:outline-width-button-focus focus-visible:outline-offset-button-focus focus-visible:outline-button-border-focus',
+        // Anillo doble (ADR-005): el contorno de color va pegado y el anillo blanco, por fuera
+        'focus-visible:shadow-button-focus-ring-halo',
         'disabled:cursor-not-allowed',
         variantClasses[variant],
         sizeClasses[size],

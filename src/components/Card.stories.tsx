@@ -24,10 +24,10 @@ const meta = preview.meta({
   },
 })
 
-export const ConBorde = meta.story({
-  name: 'Con borde (outlined)',
+export const Normal = meta.story({
+  name: 'Normal (default)',
   args: {
-    variant: 'outlined',
+    variant: 'default',
     title: 'Ibuprofeno 600 mg',
     description: '1 comprimido cada 8 horas',
     icon: IconPill,
@@ -44,10 +44,10 @@ export const ConBorde = meta.story({
   },
 })
 
-export const ConSombra = meta.story({
-  name: 'Con sombra (elevated)',
+export const Destacada = meta.story({
+  name: 'Destacada (featured)',
   args: {
-    variant: 'elevated',
+    variant: 'featured',
     title: 'Revisión dental',
     description: 'Martes 15 de diciembre, 10:30',
     icon: IconDental,

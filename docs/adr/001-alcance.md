@@ -115,7 +115,7 @@ No vale improvisar: no se escriben valores a mano, no se copia el aspecto de otr
 **Lo que tenemos que hacer** (trabajo pendiente que sale de esta decisión):
 
 - **Crear los tokens** de color, espaciado, radio, tipografía, tamaño de icono y sombra en el `@theme` de `src/index.css`, y cambiar los cuatro componentes para que los usen (principios 1 y 2).
-- **Cambiar los nombres de variantes que describen su aspecto:** `outlined` y `elevated` en Card (principio 2). `ghost` en Button se queda, por el [ADR-004](004-variante-ghost.md).
+- ~~**Cambiar los nombres de variantes que describen su aspecto:** `outlined` y `elevated` en Card (principio 2).~~ Hecho: ahora son `default` y `featured`. `ghost` en Button se queda, por el [ADR-004](004-variante-ghost.md).
 - **Corregir tres contrastes que no llegan al mínimo** (principio 5). Medidos con los colores actuales:
   - texto blanco sobre `teal-600` en el Button `primary`: **3,67:1**, y debe llegar a 4,5:1;
   - texto de ejemplo `gray-400` del Input: **2,60:1**, y debe llegar a 4,5:1;
