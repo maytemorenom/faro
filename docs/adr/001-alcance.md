@@ -5,7 +5,7 @@
 
 ## Estado
 
-**Aceptado** el 8 de diciembre de 2026.
+**Aceptado** el 8 de diciembre de 2026. Los principios 1 y 2 están aclarados en el [ADR-002 · Capas de tokens](002-capas-de-tokens.md).
 
 ## Contexto
 
@@ -86,7 +86,7 @@ Al ser una app de salud, la usarán personas de cualquier edad y con cualquier c
 
 Las comprobaciones se hacen con **revisión manual de cada PR**, siguiendo esta lista. Una PR no se fusiona hasta que todas las casillas que le afectan están marcadas.
 
-- [ ] **Tokens:** ningún color de la paleta de Tailwind, color en código, valor entre corchetes ni número en píxeles en `src/components/` ni en `src/screens/` (principio 1).
+- [ ] **Tokens:** ningún color de la paleta de Tailwind, color en código, valor entre corchetes, número en píxeles ni nombre de la capa primitiva en `src/components/` ni en `src/screens/` (principio 1 y [ADR-002](002-capas-de-tokens.md)).
 - [ ] **Nombres:** ninguna variante ni token nuevo lleva un color o una palabra de aspecto, y cada variante nueva tiene su comentario con para qué sirve y cuándo no usarla (principio 2).
 - [ ] **Pantallas:** en `src/screens/` no hay clases de color, borde, radio, sombra ni texto (principio 3).
 - [ ] **Historias:** cada valor de `variant` y `size` y cada estado tiene una historia, y el componente tiene su fila en `docs/componentes.md` (principio 4).
