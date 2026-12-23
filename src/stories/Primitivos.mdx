@@ -1,0 +1,68 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks'
+import tokens from '../../tokens/tokens.json'
+import {
+  Breakpoints,
+  BorderWidths,
+  ColorScales,
+  FontFamilies,
+  FontSizes,
+  FontWeights,
+  LineHeights,
+  RadiusScale,
+  ShadowPieces,
+  SpacingScale,
+} from './primitivos'
+
+{/* Esta página no tiene valores propios: lee tokens/tokens.json y lo pinta. Para cambiar un valor, edita ese archivo. */}
+
+<Meta title="Fundamentos/Primitivos" />
+
+export const p = tokens.primitive
+
+# Primitivos
+
+{p.$description}
+
+Todo lo que se ve aquí sale de `tokens/tokens.json`. Son los valores disponibles, no los que usan los componentes: los componentes usarán la capa semántica, que todavía no existe.
+
+## Color
+
+<Unstyled><ColorScales group={p.color} /></Unstyled>
+
+## Espaciado
+
+<Unstyled><SpacingScale group={p.spacing} /></Unstyled>
+
+## Radio
+
+<Unstyled><RadiusScale group={p.radius} /></Unstyled>
+
+## Grosor de borde
+
+<Unstyled><BorderWidths group={p['border-width']} /></Unstyled>
+
+## Familia tipográfica
+
+Si Atkinson Hyperlegible no está instalada en el ordenador, el texto de `sans` se ve con la siguiente fuente de la lista. La fuente se cargará cuando conectemos los tokens con la app.
+
+<Unstyled><FontFamilies group={p['font-family']} /></Unstyled>
+
+## Tamaño de texto
+
+<Unstyled><FontSizes group={p['font-size']} /></Unstyled>
+
+## Peso de texto
+
+<Unstyled><FontWeights group={p['font-weight']} /></Unstyled>
+
+## Interlineado
+
+<Unstyled><LineHeights group={p['line-height']} /></Unstyled>
+
+## Sombra
+
+<Unstyled><ShadowPieces group={p.shadow} /></Unstyled>
+
+## Breakpoints
+
+<Unstyled><Breakpoints group={p.breakpoint} /></Unstyled>

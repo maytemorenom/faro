@@ -15,7 +15,7 @@ export default definePreview({
     },
     options: {
       storySort: {
-        order: ['Status', 'Componentes'],
+        order: ['Status', 'Fundamentos', 'Componentes'],
       },
     },
   },
