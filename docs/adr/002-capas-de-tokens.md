@@ -6,7 +6,7 @@
 
 ## Estado
 
-**Aceptado** el 23 de diciembre de 2026.
+**Aceptado** el 23 de diciembre de 2026. **Cambiado por el [ADR-003 · Tokens de componente](003-tokens-de-componente.md):** ahora hay tres niveles, y los componentes usan sus tokens de componente en lugar de los semánticos.
 
 ## Contexto
 
