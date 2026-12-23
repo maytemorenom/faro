@@ -13,17 +13,31 @@ export type BadgeProps = HTMLAttributes<HTMLSpanElement> & {
   icon?: TablerIcon
 }
 
+// Cada variante usa solo los tokens de componente del Badge (tokens/tokens.json → badge).
 const variantClasses: Record<BadgeVariant, string> = {
-  neutral: 'bg-gray-100 text-gray-700',
-  info: 'bg-sky-100 text-sky-800',
-  success: 'bg-green-100 text-green-800',
-  warning: 'bg-amber-100 text-amber-800',
-  danger: 'bg-red-100 text-red-800',
+  neutral: 'bg-badge-background-neutral text-badge-text-neutral',
+  info: 'bg-badge-background-info text-badge-text-info',
+  success: 'bg-badge-background-success text-badge-text-success',
+  warning: 'bg-badge-background-warning text-badge-text-warning',
+  danger: 'bg-badge-background-danger text-badge-text-danger',
+}
+
+const iconColorClasses: Record<BadgeVariant, string> = {
+  neutral: 'text-badge-icon-neutral',
+  info: 'text-badge-icon-info',
+  success: 'text-badge-icon-success',
+  warning: 'text-badge-icon-warning',
+  danger: 'text-badge-icon-danger',
 }
 
 const sizeClasses: Record<BadgeSize, string> = {
-  sm: 'gap-1 px-2 py-0.5 text-xs',
-  md: 'gap-1.5 px-2.5 py-1 text-sm',
+  sm: 'gap-badge-gap-sm px-badge-padding-x-sm py-badge-padding-y-sm',
+  md: 'gap-badge-gap-md px-badge-padding-x-md py-badge-padding-y-md',
+}
+
+const iconSizeClasses: Record<BadgeSize, string> = {
+  sm: 'size-badge-icon-sm',
+  md: 'size-badge-icon-md',
 }
 
 export function Badge({
@@ -37,14 +51,16 @@ export function Badge({
   return (
     <span
       className={[
-        'inline-flex items-center rounded-full font-medium',
+        'inline-flex items-center rounded-badge-radius text-badge',
         variantClasses[variant],
         sizeClasses[size],
         className,
       ].join(' ')}
       {...rest}
     >
-      {Icon && <Icon size={size === 'sm' ? 12 : 14} aria-hidden="true" />}
+      {Icon && (
+        <Icon className={`shrink-0 ${iconSizeClasses[size]} ${iconColorClasses[variant]}`} aria-hidden="true" />
+      )}
       {children}
     </span>
   )

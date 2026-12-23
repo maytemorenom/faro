@@ -1,6 +1,15 @@
 @import 'tailwindcss';
 
 /*
+ * Los tokens de Faro. Los dos archivos se generan con npm run tokens a partir de
+ * tokens/tokens.json: no los edites a mano.
+ * - tokens.css: una variable CSS por token.
+ * - theme.css: las clases de Tailwind de los tokens semánticos y de componente.
+ */
+@import './styles/tokens.css';
+@import './styles/theme.css';
+
+/*
  * La página "Tailwind" construye los nombres de las clases a partir de listas
  * (por ejemplo, bg-red-500). Tailwind solo genera las clases que encuentra
  * escritas tal cual en el código, así que aquí le pedimos que genere todas
